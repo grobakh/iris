@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris · an English alpha layout, measured in joules</title>
+<meta name="description" content="Iris is an English alpha layout built on an srnt / aei core. This article explains the core, compares Iris with Focal, and describes Erg, a physical typing simulator that ranks Iris first of 313 layouts.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Iris · an English alpha layout, measured in joules">
+<meta property="og:description" content="An srnt / aei core, a comparison with Focal, and a physical typing simulator that ranks Iris first of 313 layouts.">
+<meta property="og:image" content="https://grobakh.github.io/iris/assets/iris.svg">
+<link rel="alternate" hreflang="ru" href="https://grobakh.github.io/iris/ru/">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/iris.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">Iris<span>.</span></a>
+    <nav class="topnav">
+      <a href="#core">Core</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#focal">Focal</a>
+      <a href="#tuning">Tuning</a>
+      <a href="#erg">Erg</a>
+      <a href="#result">Result</a>
+      <a href="#try">Try it</a>
+      <a href="https://grobakh.github.io/corne-layout/">Keymap ↗</a>
+    </nav>
+    <a class="lang" href="ru/" hreflang="ru">RU</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">English alpha layout · column-staggered</p>
+    <h1><span class="grad">Iris</span></h1>
+    <p class="lede">An alpha layout built on a fixed core of fourteen keys: <code>s r n t</code> under the left hand, <code>a e i</code> under the right with <code>o u</code> above, and <code>z x , . /</code> where QWERTY left them. It has a third of Focal's scissors, keeps <code>wh</code> on one row, and comes first of 313 layouts in Erg, a simulator that types the text out on a model of the hand and counts the joules.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#try">Try it in the browser</a>
+      <a class="btn" href="layouts/iris.dof" download>Download iris.dof</a>
+      <a class="btn" href="https://grobakh.github.io/corne-layout/">My W-Corne keymap →</a>
+    </div>
+  </section>
+
+  <section class="wide">
+    <figure>
+      <img src="assets/iris.svg" alt="The Iris layout on a column-staggered board. Left hand: f l h w k, s r n t b, z x m d v. Right hand: q p o u j, y c a e i, apostrophe g comma period slash. Keys are tinted by finger.">
+    </figure>
+  </section>
+
+  <div class="col">
+<pre class="grid30">f l h w k  q p o u j
+<span class="h">s r n t</span> b  y c <span class="h">a e i</span>
+z x m d v  ' g , . /</pre>
+    <ul class="chips">
+      <li><b>Erg</b>1st of 313</li>
+      <li><b>SFB</b>0.706 %</li>
+      <li><b>esfb</b>0.874 %</li>
+      <li><b>Scissors</b>0.354 %</li>
+      <li><b>Alternation</b>31.1 %</li>
+      <li><b>Board</b>column-staggered split</li>
+    </ul>
+    <ol class="toc">
+      <li><a href="#core"><span>01</span>The core</a></li>
+      <li><a href="#requirement"><span>02</span>s and c apart</a></li>
+      <li><a href="#numbers"><span>03</span>Iris in numbers</a></li>
+      <li><a href="#focal"><span>04</span>Iris and Focal</a></li>
+      <li><a href="#tuning"><span>05</span>Tuning the score</a></li>
+      <li><a href="#erg"><span>06</span>Erg, the simulator</a></li>
+      <li><a href="#result"><span>07</span>What Erg says</a></li>
+      <li><a href="#bridge"><span>08</span>From Erg to oxey</a></li>
+      <li><a href="#try"><span>09</span>Try it</a></li>
+    </ol>
+
+    <h2 id="core"><span class="num">01</span>The core</h2>
+    <p>Some decisions about a layout are made before any analyzer runs, and the search is not allowed to undo them. Iris has fourteen such keys. I call them <strong>the core</strong>.</p>
+  </div>
+  <figure class="bleed">
+    <img src="assets/core.svg" alt="The fourteen core keys of Iris: s r n t on the left home row; a e i on the right home row with o u above a e; z x and comma period slash on the bottom row. All other keys are empty.">
+    <figcaption class="col">The fourteen keys fixed before the search. Everything left empty is decided by the analyzer.</figcaption>
+  </figure>
+  <div class="col">
+    <h3>s r n t: the consonants</h3>
+    <p>Four of the five most frequent English consonants sit under the left hand's four fingers, pinky to index. The home row of one hand carries a large share of all typing, and the other hand is free for the vowels.</p>
+    <h3>a e i, with o u above: the vowels</h3>
+    <p>The right hand's middle, ring and pinky hold <code>a e i</code>; <code>o</code> and <code>u</code> sit right above <code>a</code> and <code>e</code>. The vowels on one hand and the main consonants on the other make the hands take turns, which is the fastest and cheapest thing two hands can do.</p>
+    <h3>Why not e a i</h3>
+    <p>Some popular layouts, Semimak among them, put the vowels the other way round: <code>e a i</code> under middle, ring and pinky, with <code>u o y</code> above. That block puts <code>o</code> over <code>a</code> on the ring finger. Then <code>io</code>, 0.56 % of all bigrams and the start of <code>ion</code>, the fourth most frequent English trigram at 0.634 %, goes from the pinky to the ring: the two weakest fingers, tied together by their tendons. In Iris <code>o</code> stands over <code>a</code> on the middle finger, so <code>io</code> goes pinky → middle and the ring stays out of it.</p>
+  </div>
+  <figure class="bleed">
+    <img src="assets/aei-eai.svg" alt="Two right hands. Iris: o and u over a and e, the io bigram goes from the pinky to the middle finger. An eai block: u o y over e a i, io goes from the pinky to the ring finger.">
+  </figure>
+  <div class="col">
+    <h3>z x , . / where they were</h3>
+    <p><code>z</code> and <code>x</code> keep their QWERTY keys, so <kbd>⌘Z</kbd> and <kbd>⌘X</kbd> stay where the hand expects them. <code>, . /</code> stay in the right hand's bottom row. This has a price, and it is worth naming: <code>e</code> and <code>.</code> share the ring finger, and <code>e.</code> is 0.195 % of bigrams. With punctuation counted, Iris's same-finger rate rises from 0.706 % to 0.965 %, mostly from that one pair. I keep the punctuation anyway.</p>
+
+    <h2 id="requirement"><span class="num">02</span>One more rule: s and c apart</h2>
+    <p>Before the search, one constraint on top of the core: <code>s</code> and <code>c</code> never share a finger. They meet often, in <em>school</em>, <em>describe</em>, <em>discuss</em>, <em>physics</em>, <em>economics</em>, and a finger that types both pays for every one of those words. With <code>c</code> on the right index, next to <code>a</code>, both <code>sc</code> and <code>cs</code> become alternations.</p>
+    <p>Fix the core, keep <code>s</code> and <code>c</code> apart, and the remaining sixteen letters settle into this:</p>
+<pre class="grid30">f l h w k  q p o u j
+s r n t b  y c a e i
+z x m d v  ' g , . /</pre>
+    <p>That is Iris.</p>
+
+    <h2 id="numbers"><span class="num">03</span>Iris in numbers</h2>
+    <p>The statistics as <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> prints them, on its English corpus (<code>shai</code>), for the thirty letter keys. Percentages are shares of all bigrams or trigrams; the score itself comes later.</p>
+<pre class="repl"><span class="k">iris</span>
+<span class="k">Sfb:</span>               <span class="v">0.706%</span>
+<span class="k">Dsfb:</span>              <span class="v">6.052%</span>
+<span class="k">Scissors:</span>          <span class="v">0.354%</span>
+<span class="k">Lsbs:</span>              <span class="v">1.060%</span>
+<span class="k">Pinky Ring Bigrams:</span> <span class="v">0.591%</span>
+<span class="k">Inrolls:</span>           <span class="v">8.078%</span>
+<span class="k">Outrolls:</span>          <span class="v">12.020%</span>
+<span class="k">Switch Inrolls:</span>    <span class="v">12.059%</span>
+<span class="k">Switch Outrolls:</span>   <span class="v">5.773%</span>
+<span class="k">Onehands:</span>          <span class="v">1.298%</span>
+<span class="k">Alternates:</span>        <span class="v">31.103%</span>
+<span class="k">Alternates (sfs):</span>  <span class="v">7.623%</span>
+<span class="k">Redirects:</span>         <span class="v">2.897%</span>
+<span class="k">Redirects Sfs:</span>     <span class="v">0.977%</span>
+<span class="k">Bad Redirects:</span>     <span class="v">0.133%</span>
+<span class="k">Bad Redirects Sfs:</span> <span class="v">0.073%</span>
+<span class="k">Bad Sfbs:</span>          <span class="v">1.169%</span>
+<span class="k">Sft:</span>               <span class="v">0.064%</span></pre>
+    <div class="callout">
+      <span class="label">esfb</span>
+      <p><strong>0.874 %</strong>: same-finger letter pairs over all letter pairs, counted on a 100 000-character passage of the <strong>iweb</strong> corpus (Shai Coleman's cleaned sample, 2.2 million characters). Only letters and the apostrophe count; a pair is two different letters on one finger with no space between them. It differs from oxeylyzer's <code>Sfb</code> because the text and the denominator differ.</p>
+    </div>
+
+    <h2 id="focal"><span class="num">04</span>Iris and Focal</h2>
+    <p><a href="https://github.com/Keyhabit/Focal-keyboard-layout">Focal</a> is Iris's closest public relative: the same <code>s r n t</code>, the same <code>c a e i</code>, the same <code>o u</code>. The two layouts differ in five keys.</p>
+  </div>
+  <figure class="bleed">
+    <img src="assets/focal-iris.svg" alt="Focal above, Iris below. Five keys differ: f, w, p, v and g.">
+  </figure>
+  <div class="col">
+    <p>Iris moves <code>w</code> to the left index's top key. Three things follow from that one move:</p>
+    <ul>
+      <li><code>wh</code> becomes a roll along the top row, index to middle.</li>
+      <li><code>ow</code>, <code>wo</code> and <code>ew</code>, scissors on Focal's right hand, become alternations.</li>
+      <li><code>p</code> moves to the right index, so <code>ph</code> stops being a scissor and <code>pt</code> stops being a same-finger pair.</li>
+    </ul>
+    <p>Iris has one scissor pair left that matters, <code>go</code> / <code>og</code>. Here is how the two stand with three other well-known layouts, same corpus, thirty letter keys:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Metric</th><th class="n">Iris</th><th class="n">Focal</th><th class="n">dhorf</th><th class="n">Sturdy</th><th class="n">Graphite</th></tr></thead>
+      <tbody>
+        <tr><td>Sfb</td><td class="n">0.706</td><td class="n">0.677</td><td class="n">0.682</td><td class="n">0.907</td><td class="n">0.880</td></tr>
+        <tr><td>Dsfb</td><td class="n">6.052</td><td class="n">6.221</td><td class="n">6.444</td><td class="n">5.478</td><td class="n">5.344</td></tr>
+        <tr class="hl"><td>Scissors</td><td class="n">0.354</td><td class="n">1.067</td><td class="n">1.317</td><td class="n">1.226</td><td class="n">0.717</td></tr>
+        <tr class="hl"><td>Lsbs</td><td class="n">1.060</td><td class="n">1.313</td><td class="n">2.377</td><td class="n">2.246</td><td class="n">1.134</td></tr>
+        <tr><td>Pinky Ring Bigrams</td><td class="n">0.591</td><td class="n">0.421</td><td class="n">0.766</td><td class="n">0.635</td><td class="n">0.354</td></tr>
+        <tr><td>Inrolls</td><td class="n">8.078</td><td class="n">7.686</td><td class="n">7.740</td><td class="n">10.691</td><td class="n">6.811</td></tr>
+        <tr><td>Outrolls</td><td class="n">12.020</td><td class="n">13.956</td><td class="n">13.867</td><td class="n">12.070</td><td class="n">11.635</td></tr>
+        <tr><td>Switch Inrolls</td><td class="n">12.059</td><td class="n">13.330</td><td class="n">11.862</td><td class="n">10.529</td><td class="n">12.401</td></tr>
+        <tr><td>Switch Outrolls</td><td class="n">5.773</td><td class="n">5.929</td><td class="n">6.657</td><td class="n">11.204</td><td class="n">8.868</td></tr>
+        <tr><td>Onehands</td><td class="n">1.298</td><td class="n">1.264</td><td class="n">1.409</td><td class="n">1.947</td><td class="n">1.563</td></tr>
+        <tr class="hl"><td>Alternates</td><td class="n">31.103</td><td class="n">28.376</td><td class="n">31.317</td><td class="n">27.264</td><td class="n">30.993</td></tr>
+        <tr><td>Redirects</td><td class="n">2.897</td><td class="n">2.612</td><td class="n">3.148</td><td class="n">2.599</td><td class="n">1.542</td></tr>
+        <tr><td>Bad Redirects</td><td class="n">0.133</td><td class="n">0.119</td><td class="n">0.105</td><td class="n">0.146</td><td class="n">0.236</td></tr>
+        <tr><td>Bad Sfbs</td><td class="n">1.169</td><td class="n">1.224</td><td class="n">1.557</td><td class="n">2.047</td><td class="n">1.547</td></tr>
+        <tr><td>esfb, iweb</td><td class="n">0.874</td><td class="n">0.764</td><td class="n">0.773</td><td class="n">0.865</td><td class="n">1.039</td></tr>
+      </tbody>
+    </table></div>
+    <p>Focal is slightly ahead on same-finger pairs and on pinky–ring pairs. Iris has a third of Focal's scissors, a fifth fewer lateral stretches and about three points more alternation. Those are the trade I want: a scissor or a stretch is felt in the hand, a same-finger pair at 0.7 % is mostly not.</p>
+
+    <h3>Why wh matters</h3>
+    <p><code>wh</code> starts <em>what, when, where, which, who, why</em>. <a href="https://galileoblues.github.io/layouts/dhorf/index.html">dhorf</a> puts <code>w</code> on the inner column of the home row, so every <code>wh</code> is a lateral stretch from the index's inner key up to the middle finger's top key, which its own author names as a weak spot. Iris keeps the two keys side by side on the top row.</p>
+  </div>
+  <figure class="bleed">
+    <img src="assets/wh.svg" alt="Left hands of dhorf and Iris with an arrow from w to h. In dhorf w is on the inner column of the home row and h on the middle finger's top key. In Iris w is on the index's top key, right beside h.">
+  </figure>
+  <div class="col">
+
+    <h2 id="tuning"><span class="num">05</span>Tuning the score</h2>
+    <p>oxeylyzer ranks layouts by a weighted sum: each statistic above is multiplied by a weight and added up. The weights are a matter of taste, and the taste decides the order. With the stock <code>oxey</code> preset, Iris stands <strong>188th</strong> of the 313 layouts in my collection. That preset prices scissors and lateral stretches at zero and barely notices pinky–ring pairs, so the things Iris is good at earn nothing.</p>
+    <p>So I set the weights to what matters to my hands. The profile is called <code>erg-150</code>:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Weight</th><th class="n">stock</th><th class="n">erg-150</th><th class="bars">erg-150, cost ← · → reward</th></tr></thead>
+      <tbody>
+        <tr><td>sfbs</td><td class="n">−7</td><td class="n">−30</td><td class="bars"><div class="barcell"><span class="l"><i class="bar neg" style="width:100%"></i></span><span class="r"></span></div></td></tr>
+        <tr><td>scissors</td><td class="n">0</td><td class="n">−26.8</td><td class="bars"><div class="barcell"><span class="l"><i class="bar neg" style="width:89%"></i></span><span class="r"></span></div></td></tr>
+        <tr><td>bad_redirects</td><td class="n">−4.9</td><td class="n">−11.3</td><td class="bars"><div class="barcell"><span class="l"><i class="bar neg" style="width:38%"></i></span><span class="r"></span></div></td></tr>
+        <tr><td>row_balance</td><td class="n">0</td><td class="n">−10.9</td><td class="bars"><div class="barcell"><span class="l"><i class="bar neg" style="width:36%"></i></span><span class="r"></span></div></td></tr>
+        <tr><td>pinky_ring_bigrams</td><td class="n">−0.2</td><td class="n">−9.07</td><td class="bars"><div class="barcell"><span class="l"><i class="bar neg" style="width:30%"></i></span><span class="r"></span></div></td></tr>
+        <tr><td>sfs (skipgrams)</td><td class="n">−1</td><td class="n">−6</td><td class="bars"><div class="barcell"><span class="l"><i class="bar neg" style="width:20%"></i></span><span class="r"></span></div></td></tr>
+        <tr><td>stretches</td><td class="n">−0.3</td><td class="n">−3.15</td><td class="bars"><div class="barcell"><span class="l"><i class="bar neg" style="width:10.5%"></i></span><span class="r"></span></div></td></tr>
+        <tr><td>key_effort</td><td class="n">0</td><td class="n">−0.786</td><td class="bars"><div class="barcell"><span class="l"><i class="bar neg" style="width:2.6%"></i></span><span class="r"></span></div></td></tr>
+        <tr><td>redirects</td><td class="n">−3.4</td><td class="n">0</td><td class="bars"><div class="barcell"><span class="l"></span><span class="r"></span></div></td></tr>
+        <tr><td>switch_outrolls</td><td class="n">—</td><td class="n">+2.01</td><td class="bars"><div class="barcell"><span class="l"></span><span class="r"><i class="bar pos" style="width:6.7%"></i></span></div></td></tr>
+        <tr><td>switch_inrolls</td><td class="n">—</td><td class="n">+2.31</td><td class="bars"><div class="barcell"><span class="l"></span><span class="r"><i class="bar pos" style="width:7.7%"></i></span></div></td></tr>
+        <tr><td>inrolls</td><td class="n">+2.5</td><td class="n">+3.18</td><td class="bars"><div class="barcell"><span class="l"></span><span class="r"><i class="bar pos" style="width:10.6%"></i></span></div></td></tr>
+        <tr><td>alternates</td><td class="n">+0.4</td><td class="n">+3.80</td><td class="bars"><div class="barcell"><span class="l"></span><span class="r"><i class="bar pos" style="width:12.7%"></i></span></div></td></tr>
+        <tr><td>outrolls</td><td class="n">+2.4</td><td class="n">+4.11</td><td class="bars"><div class="barcell"><span class="l"></span><span class="r"><i class="bar pos" style="width:13.7%"></i></span></div></td></tr>
+        <tr><td>onehands</td><td class="n">+0.9</td><td class="n">+9.61</td><td class="bars"><div class="barcell"><span class="l"></span><span class="r"><i class="bar pos" style="width:32%"></i></span></div></td></tr>
+      </tbody>
+    </table></div>
+    <p>Per finger, the profile says how much work each finger takes and which row it leans to. The middle finger carries the most and leans hard toward the top row; the ring and the index lean toward the bottom row; the pinky and the index are spared:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Per finger</th><th class="n">pinky</th><th class="n">ring</th><th class="n">middle</th><th class="n">index</th></tr></thead>
+      <tbody>
+        <tr><td>finger_weights (higher takes more)</td><td class="n">0.32</td><td class="n">1.27</td><td class="n">5</td><td class="n">0.609</td></tr>
+        <tr><td>finger_vertical (above 1 leans up)</td><td class="n">1.41</td><td class="n">0.502</td><td class="n">7.74</td><td class="n">0.826</td></tr>
+        <tr><td>sfb_finger_weights</td><td class="n">0.0643</td><td class="n">0.56</td><td class="n">1</td><td class="n">0.122</td></tr>
+      </tbody>
+    </table></div>
+    <p>The lateral penalty is 1.86 and the diagonal multiplier 1.14. With these weights the order changes completely:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Layout</th><th class="n">stock oxey</th><th class="n">erg-150</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>Iris</td><td class="n">188</td><td class="n">1</td></tr>
+        <tr><td>Graphite</td><td class="n">6</td><td class="n">2</td></tr>
+        <tr><td>Focal</td><td class="n">44</td><td class="n">62</td></tr>
+        <tr><td>dhorf</td><td class="n">168</td><td class="n">132</td></tr>
+        <tr><td>Sturdy</td><td class="n">17</td><td class="n">188</td></tr>
+      </tbody>
+    </table></div>
+    <p>Iris is the best layout under the weights I care about. That is a true statement and a weak one: anyone can tune a score until their layout wins. The rest of this article is about a measure that has no weights to tune.</p>
+
+    <h2 id="erg"><span class="num">06</span>Erg: type it out, don't weigh it</h2>
+    <p>Every n-gram score counts patterns (same-finger pairs, rolls, scissors) and multiplies them by weights somebody chose. The weights are the whole argument, and the previous section shows how far they move a layout. <strong>Erg</strong> does something else. It takes an ordered text and types it, keystroke by keystroke, on a model of one hand built from that hand's own measurements, and reports what the typing cost in joules. Nothing in it is called a same-finger bigram, a roll or a stretch. Those costs <em>emerge</em> from fingers that have mass, tendons that drag their neighbours, a wrist that bends and a nervous system that issues one command at a time.</p>
+    <p>Typing it out is better than a formula for a simple reason: a formula sees pairs and triples, while a hand carries its whole history. Where the hand sits on keystroke 40 depends on keystrokes 1 to 39. Every quantity in the engine carries an SI unit that the compiler checks, so a millimetre cannot be added to a gram.</p>
+    <p>The engine runs in my fork of oxeylyzer. It is built in layers, from the hardware to the metabolism:</p>
+
+    <div class="layers">
+      <div class="layer"><h4>The board</h4><p>W-Corne geometry: 10 columns, 3 rows, 18 mm between columns and 17 mm between rows (the Choc footprint). Kailh Choc low-profile silent switches, force read off the published curve.</p></div>
+      <div class="layer"><h4>The finger</h4><p>A mass on a spring that stiffens toward the end of its range. Its reach, strength and push-back are measured on my hand with a ruler and a kitchen scale.</p></div>
+      <div class="layer"><h4>The tendons</h4><p>Moving one finger drags its neighbours; pressing with one finger pulls on the others. Drag is measured on my hand; press pull comes from published studies.</p></div>
+      <div class="layer"><h4>The hand and wrist</h4><p>A 558 g hand that parks where the next few keys can be reached, sags back home when idle, and loads a wrist spring and a palm spring when a finger cannot reach alone.</p></div>
+      <div class="layer"><h4>The nerves</h4><p>Each hand takes one finger command at a time. Every finger needs its own time to be ready, holds its key for its own time, and a turn back through the ring finger waits a quarter of a second.</p></div>
+      <div class="layer"><h4>The clock</h4><p>The text is due at 150 words per minute. A finger that is late hurries, and hurrying costs force.</p></div>
+      <div class="layer"><h4>The metabolism</h4><p>Mechanical work is weighted by how efficiently each finger turns effort into force, then divided by muscle efficiency to give the energy the body actually spends.</p></div>
+    </div>
+
+    <h3>1 · The board</h3>
+    <p>The switch's force curve is the manufacturer's: 15 gf at rest, 35 gf at the 1.3 mm actuation point, 55 gf at the 2.8 mm bottom. A press is charged the work up to actuation, the area under that curve:</p>
+    <div class="formula">press = ∫ F(d) dd over 0 … 1.3 mm = 0.319 mJ<span class="where">The same for every key. Travel past actuation is driven by the energy the finger arrives with, which is already paid as the finger's travel; charging the spring to the bottom as well would pay for it twice.</span></div>
+    <p>The space bar belongs to the board, not the layout: it sits under the left thumb, roughly one keystroke in six.</p>
+
+    <h3>2 · The finger</h3>
+    <p>Each finger is a body with a mass and four reach limits (away from the palm, toward it, outward, inward). Bending it loads its own tissue. The force that tissue pushes back with is not a plain spring: it stays soft for most of the range and climbs steeply near the stop.</p>
+    <div class="formula">F(x) = F_stop · (x / reach)²  &nbsp;&nbsp;→&nbsp;&nbsp;  W(x) = F_stop · reach / 3 · (x / reach)³<span class="where">x: how far the finger is bent; reach: that finger's own limit in that direction; F_stop: the force at the stop, measured one row (17 mm) away with the wrist held still. Work rises as the cube: bending twice as far costs eight times as much.</span></div>
+    <p>The exponent 2 is the one judgement in the law. It reproduces my felt ranking of a one-row reach with the wrist still: the middle finger costs about a third of the ring. Curling toward the palm is charged half the push-back of reaching away, because the stronger flexor holds the reach. A finger releasing its stretch under control, braking so it lands on its key, is charged a third of what loading cost; a finger with nowhere to go releases for free.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Finger</th><th class="n">mass</th><th class="n">reach away</th><th class="n">toward</th><th class="n">strength</th><th class="n">push-back</th></tr></thead>
+      <tbody>
+        <tr><td>pinky</td><td class="n">12 g</td><td class="n">12 mm</td><td class="n">12 mm</td><td class="n">235 gf</td><td class="n">54 gf</td></tr>
+        <tr><td>ring</td><td class="n">16 g</td><td class="n">16 mm</td><td class="n">15 mm</td><td class="n">260 gf</td><td class="n">101 gf</td></tr>
+        <tr><td>middle</td><td class="n">20 g</td><td class="n">31 mm</td><td class="n">14 mm</td><td class="n">330 gf</td><td class="n">116 gf</td></tr>
+        <tr><td>index</td><td class="n">20 g</td><td class="n">12.5 mm</td><td class="n">18.5 mm</td><td class="n">270 gf</td><td class="n">74 gf</td></tr>
+        <tr><td>thumb</td><td class="n">25 g</td><td class="n">—</td><td class="n">—</td><td class="n">330 gf</td><td class="n">116 gf</td></tr>
+      </tbody>
+    </table></div>
+    <p>The middle finger's 31 mm reach away from the palm is the single most consequential reading: it is why the middle finger's top key is the cheapest key off the home row.</p>
+    <p>A finger moves in one of two ways. A finger on its own accelerates the whole way and is stopped by the switch; a hand accelerates over half the distance and brakes over the rest:</p>
+    <div class="formula">finger: F = 2·d·m / t²,  W = F·d &nbsp;&nbsp;·&nbsp;&nbsp; hand: F = 4·d·m / t²,  W = F·(d/2)·(1 + 1/3)<span class="where">d: distance; m: mass; t: the time available. Force is capped by the finger's strength or the forearm's 450 gf. An unhurried stroke lands at 0.7 m/s, the top of the fingertip speeds Rempel and colleagues filmed in typists (1994).</span></div>
+
+    <h3>3 · The tendons</h3>
+    <p>Fingers share tendons and muscle bellies, so none moves alone. Two separate effects are modelled.</p>
+    <p><strong>Drag.</strong> When one finger bends, its neighbours come along by a measured share of its excursion: the middle moving 17 mm drags the ring 5 mm and the index 2 mm; the ring moving 15 mm drags the pinky 7 mm; the pinky moving 17 mm drags the ring 2.5 mm; the index drags nothing. A dragged finger passes its share on down the chain, and is charged at its own spring.</p>
+    <p><strong>Press pull.</strong> When a finger presses, it pulls on the others. A finger that has to stay up, or rise out of its key, while a neighbour strikes is charged the share it resists. These shares were not measured on my hand; they come from published studies of other hands: van den Noort et al. 2016, Mirakhorlo, Maas &amp; Veeger 2017, and Danion et al. 2000.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>pressing →</th><th class="n">pinky</th><th class="n">ring</th><th class="n">middle</th><th class="n">index</th></tr></thead>
+      <tbody>
+        <tr><td>pinky</td><td class="n">–</td><td class="n">0.55</td><td class="n">0.15</td><td class="n">0.03</td></tr>
+        <tr><td>ring</td><td class="n">0.40</td><td class="n">–</td><td class="n">0.40</td><td class="n">0.08</td></tr>
+        <tr><td>middle</td><td class="n">0.15</td><td class="n">0.45</td><td class="n">–</td><td class="n">0.20</td></tr>
+        <tr><td>index</td><td class="n">0.03</td><td class="n">0.05</td><td class="n">0.20</td><td class="n">–</td></tr>
+      </tbody>
+    </table></div>
+    <p>A finger pulled by two presses at once takes the larger pull in full and half of the smaller, the midpoint of the range Zatsiorsky, Li &amp; Latash (2000) leave open. The ring is the finger everyone else pulls on, and it pulls hardest on the pinky.</p>
+    <p><strong>Neighbours bent opposite ways.</strong> When one finger curls toward the palm and its neighbour reaches away, they can stand only so far apart: 25.5 mm for pinky and ring, 23 mm for ring and middle, 27 mm for middle and index. The rest is covered by moving the whole hand. This is what a scissor is, physically, and it is paid in hand travel and wrist spring.</p>
+
+    <h3>4 · The hand and wrist</h3>
+    <p>The hand is one 558 g body (0.6 % of body mass) whose four knuckles move together. It works on two axes. Toward and away from the typist, a finger uses its own reach and the wrist covers the rest; sideways, the finger swings within its outward or inward reach and the knuckle span stretches for the rest.</p>
+    <div class="formula">wrist: W = ½·k·x²,  k = 588.4 N/m &nbsp;&nbsp;·&nbsp;&nbsp; palm spread: W = ½·k·x²,  k = 280.2 N/m<span class="where">Wrist: 300 gf over 5 mm of extension, the base of the hand on a mug on a scale. Palm: 200 gf over 7 mm of index spread, a scale slid under the hand. The wrist is charged only when its load increases; what it gives back powers the hand's return.</span></div>
+    <p>Before each keystroke the hand settles where the next four keys of the same hand, about a word, can all be reached, choosing the point nearest its rest. When the hand is idle it sags home on an exponential with a one-second time constant:</p>
+    <div class="formula">x_hand(now) = x_hand(rest) · e^(−(now − rest) / 1 s)</div>
+    <p>A finger may land up to 1 mm off the key's centre; that tolerance is spent once, along the line of travel.</p>
+
+    <h3>5 · The nerves</h3>
+    <p>A hand takes one finger command at a time, and the next command waits until the finger that will receive it is ready. Readiness is measured with a drill: the interval between keys, minus the finger's conduction delay and a 34 ms stroke.</p>
+    <div class="formula">commanded = last press of this hand + readiness(finger) + jumped_over<br>ready = max(finger free, commanded),  finger free = its last press + hold<span class="where">The stream counts from the hand's own last key, so alternating hands gives two gaps and a roll one. The thumb is outside the stream: a space came 214 ms after a letter of its own hand and 215 ms after one of the other.</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Finger</th><th class="n">readiness</th><th class="n">conduction</th><th class="n">hold</th></tr></thead>
+      <tbody>
+        <tr><td>pinky</td><td class="n">72 ms</td><td class="n">25 ms</td><td class="n">120 ms</td></tr>
+        <tr><td>ring</td><td class="n">26 ms</td><td class="n">15 ms</td><td class="n">107 ms</td></tr>
+        <tr><td>middle</td><td class="n">9 ms</td><td class="n">5 ms</td><td class="n">102 ms</td></tr>
+        <tr><td>index</td><td class="n">9 ms</td><td class="n">0 ms</td><td class="n">104 ms</td></tr>
+        <tr><td>thumb</td><td class="n">0 ms</td><td class="n">5 ms</td><td class="n">79 ms</td></tr>
+      </tbody>
+    </table></div>
+    <p>Hold times are the means of 11 recorded runs, release minus press. The pinky needs 97 ms on the home row before it can strike again; at 150 wpm a key is due every 80 ms, so a layout that leans on the pinky falls behind.</p>
+    <p><strong>The redirect</strong> is the only pattern the engine names, and it is named because it was measured: three keys on one hand that turn back took two to four times as long as the same keys rolled (<code>you</code> 113 ms against <code>oyu</code> 478 ms in the drill). The stream waits only when the turn runs over pinky, ring and middle, and then it waits for the ring: 0.24 s, from 461 ms against 222 ms. A turn that includes the index waits for nothing; the index is the most independent finger.</p>
+
+    <h3>6 · The clock</h3>
+    <p>The text is due at a held pace: key <em>n</em> is due at <em>n</em> × 80 ms (150 wpm, five characters a word). A finger that is free and commanded in time strokes ordinarily. Two kinds of lateness are paid differently:</p>
+    <ul>
+      <li><strong>A late command costs time, not force.</strong> No force shortens a nerve's delay, so the finger strokes ordinarily and lands late, and the deadline moves.</li>
+      <li><strong>The keys behind it pay in haste.</strong> Each has less than its gap to move in, and hurries until the text is back on the clock: <code>F = 2·d·m / spare²</code>, up to the finger's strength.</li>
+    </ul>
+    <p>Below about 50 wpm nothing is late and only the springs decide. Past about 80 wpm, layouts that overwork one finger, roll into the pinky or turn a hand back start losing time. 150 wpm is well past a comfortable pace on purpose: it is where those differences show.</p>
+
+    <h3>7 · The metabolism</h3>
+    <p>Each finger's work is weighted by how efficiently it turns effort into force. All strengths were pressed at one felt effort, so the strongest finger's figure over a finger's own says how much more effort that finger spends per joule:</p>
+    <div class="formula">costs_more = strongest / own: pinky 1.40, ring 1.27, middle 1.00, index 1.22<br>metabolic = burned / 0.22<span class="where">0.22 is skeletal muscle's efficiency. It scales every layout alike, so it sets the unit and leaves the ranking as it was. Every joule has exactly one owner: one of the ten fingers, the wrist spring or the palm spring.</span></div>
+
+    <h3>One keystroke, fifteen steps</h3>
+    <ol class="pipeline">
+      <li>The hand sags toward home for the time since it last rested.</li>
+      <li>It settles where the next four keys of this hand can be reached.</li>
+      <li>The 1 mm aim tolerance is spent along the line of travel.</li>
+      <li>The finger bends; if a neighbour is bent the opposite way, the hand covers what they cannot span.</li>
+      <li>What the finger cannot swing sideways goes to the palm spring.</li>
+      <li>Every spring is charged against where it already stood: loading in full, controlled release at a third.</li>
+      <li>The finger's bend drags its neighbours along the chain.</li>
+      <li>The finger's travel: from its last key, or from rest.</li>
+      <li>The time it has: when the key is due, when the command arrives, when the finger is free.</li>
+      <li>The force that time implies, capped by strength.</li>
+      <li>The energy it arrives with.</li>
+      <li>How deep that energy drives the key.</li>
+      <li>The switch work to actuation, 0.319 mJ.</li>
+      <li>The pull of the press on fingers that stay up.</li>
+      <li>Everything weighted per finger and converted to metabolic joules.</li>
+    </ol>
+    <p>The worked example in the engine's documentation sends the right pinky to its top key: 17.61 mJ of weighted work, 80.1 mJ metabolic. Run over a home-row rhythm, every key gets a price. The result is a map of the hand:</p>
+  </div>
+  <figure class="col">
+    <img src="assets/cost-map.svg" alt="Erg cost per keystroke for the right hand in metabolic millijoules. Home row: index 1.77, middle 1.45, ring 1.84, pinky 2.03, inner column 60.07. Top row: inner 89.18, index 26.90, middle 12.34, ring 38.96, pinky 26.75. Bottom row: inner 74.79, index 12.89, middle 17.97, ring 20.98, pinky 19.97.">
+    <figcaption>Metabolic millijoules per keystroke at 150 wpm, the extra cost of each key over a three-key home-row rhythm on other fingers. The left hand is the mirror image. The middle finger's top key is the cheapest reach; the ring's top key costs three times as much; the inner column is the most expensive place on the board.</figcaption>
+  </figure>
+  <div class="col">
+    <p>Same-finger pairs come out of the same physics, not from a table. Index top then bottom, back to back, costs 486.8 mJ more than the same keys typed apart; with one key between them, 27.7 mJ. A same-finger skipgram costs about 6 % of a same-finger bigram, because the finger has had a beat to get there.</p>
+
+    <h3>How much to trust each number</h3>
+    <p>Every figure the engine runs on carries a grade.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Grade</th><th>Meaning</th><th>What carries it</th></tr></thead>
+      <tbody>
+        <tr><td><span class="grade read">Read</span></td><td>Taken off this hand or the hardware directly.</td><td>Finger reaches, strengths and push-back; wrist and palm springs; forearm force; drag shares; how far apart neighbours stand; readiness, hold times and the redirect wait; the switch curve.</td></tr>
+        <tr><td><span class="grade judged">Judged</span></td><td>The typist's own estimate, in his own units.</td><td>The force-law exponent; curling at half force; the 1 s sag; the 1 mm aim; four keys of lookahead; who pays for a late key.</td></tr>
+        <tr><td><span class="grade carried">Carried</span></td><td>No reading for this finger or direction; taken from the nearest one that has one.</td><td>Thumb strength and reach; index readiness; most sideways reaches; the right hand, carried from the left.</td></tr>
+      </tbody>
+    </table></div>
+    <p>A few figures come from outside: press-pull shares and the 0.7 m/s stroke from published studies of other hands, muscle efficiency from physiology, and the 150 wpm pace, which is an operating point, not a measurement.</p>
+
+    <h2 id="result"><span class="num">07</span>What Erg says</h2>
+    <p>The field is 313 layouts: well-known public ones and many of my own drafts. Each types the same 100 000-character passage of iweb at 150 wpm on the W-Corne model of my hand.</p>
+  </div>
+  <figure class="bleed">
+    <img src="assets/erg-rating.svg" alt="Horizontal bars: extra energy over Iris to type the passage. Iris 1441.9 J, 1st of 313. Graphite +0.7 %, 5th. Gallium +3.3 %, 54th. Focal +3.8 %, 66th. ISRT +9.5 %. dhorf +12.6 %, 150th. MTGAP +14.0 %. Canary +15.8 %. Boo +17.2 %. Sturdy +17.5 %, 184th. Semimak +18.3 %. Colemak-DH +21.3 %. Colemak +35.1 %. Halmak +36.7 %. Workman +43.3 %. Dvorak +75.5 %. QWERTY +234.8 %, 308th.">
+    <figcaption class="col">Energy to type 100 000 characters of iweb at 150 wpm, as a percentage over Iris, with each layout's place among 313. Bars past +50 % are cut.</figcaption>
+  </figure>
+  <div class="col">
+    <p>Iris comes <strong>first, at 1 441.9 J</strong>. Graphite is close behind, fifth, 0.7 % more. Focal needs 3.8 % more, dhorf 12.6 %, Sturdy 17.5 %. QWERTY needs more than three times as much. Where Iris saves shows when the mechanical work is split by kind:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Mechanical work, J</th><th class="n">Iris</th><th class="n">Graphite</th><th class="n">Focal</th><th class="n">dhorf</th><th class="n">Sturdy</th></tr></thead>
+      <tbody>
+        <tr><td>switch presses</td><td class="n">30.9</td><td class="n">30.9</td><td class="n">30.9</td><td class="n">31.4</td><td class="n">31.4</td></tr>
+        <tr class="hl"><td>finger travel</td><td class="n">87.8</td><td class="n">89.5</td><td class="n">88.9</td><td class="n">98.0</td><td class="n">97.2</td></tr>
+        <tr><td>finger tissue</td><td class="n">79.8</td><td class="n">77.4</td><td class="n">81.5</td><td class="n">84.7</td><td class="n">84.7</td></tr>
+        <tr class="hl"><td>palm spread</td><td class="n">47.9</td><td class="n">52.0</td><td class="n">58.2</td><td class="n">66.5</td><td class="n">75.9</td></tr>
+        <tr><td>wrist</td><td class="n">27.9</td><td class="n">26.1</td><td class="n">26.6</td><td class="n">30.1</td><td class="n">35.0</td></tr>
+        <tr class="hl"><td>press pull</td><td class="n">7.7</td><td class="n">8.4</td><td class="n">8.5</td><td class="n">8.9</td><td class="n">8.7</td></tr>
+        <tr><td>keys typed late</td><td class="n">7.1 %</td><td class="n">6.8 %</td><td class="n">7.5 %</td><td class="n">8.1 %</td><td class="n">8.1 %</td></tr>
+        <tr><td><strong>metabolic total</strong></td><td class="n"><strong>1 441.9</strong></td><td class="n">1 451.5</td><td class="n">1 497.4</td><td class="n">1 623.1</td><td class="n">1 694.3</td></tr>
+      </tbody>
+    </table></div>
+    <p>The biggest difference is the palm: Iris spreads the hand sideways less than any of them. That is the scissors and lateral stretches from section four, now in joules. Travel and press pull are the lowest of the five too.</p>
+
+    <h3>Is the result fair?</h3>
+    <p>Layouts without a <code>,</code> or <code>.</code> key type those characters as a space, and a comma followed by a space is then one thumb press. To take punctuation out of the question, every layout typed an identical 100 000-character text of letters, apostrophes and spaces. Iris is still first, at 1 489.3 J; Graphite is fifth; dhorf moves up to 57th, Focal is 69th, Sturdy 154th.</p>
+
+    <h3>Is it the model or the layout?</h3>
+    <p>Every number in the profile could be wrong. So I halved and doubled each of twelve figures (finger mass, reach, push-back, hold, hand mass, wrist stiffness, forearm, aim, palm spread, sag time, coupling, switch force), switched off coupling, readiness and the redirect wait one at a time, and ran the pace at 60, 90, 120 and 180 wpm: 31 different models.</p>
+  </div>
+  <figure class="bleed">
+    <img src="assets/sensitivity.svg" alt="Dot strips of places under 32 versions of the model on a log scale. Iris sits between 1st and 45th, mostly 1st or 2nd. Graphite between 2nd and 69th. Focal between 48th and 105th. dhorf between 131st and 169th.">
+    <figcaption class="col">Each dot is one version of the model; the ringed dot is the model as measured. Log scale.</figcaption>
+  </figure>
+  <div class="col">
+    <p>Iris is first in 10 of the 31 and in the top five in 25. Its worst places come from the two figures that matter most for it: doubling how long a finger holds its key puts it 45th, halving every reach puts it 34th. In every one of the 31 it stays ahead of Focal (48th to 105th) and dhorf (131st to 169th), and it is ahead of Graphite in 25.</p>
+
+    <h2 id="bridge"><span class="num">08</span>From Erg to oxey</h2>
+    <p>A search through Erg replays the whole text for every candidate move; an n-gram score updates in microseconds, which is what a generator needs. So the useful question is whether the <code>erg-150</code> weights from section five say the same thing as the simulation. Across all 313 layouts they do:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>erg-150 against Erg</th><th class="n">value</th></tr></thead>
+      <tbody>
+        <tr><td>Spearman rank correlation</td><td class="n">+0.971</td></tr>
+        <tr><td>shared top 10 / top 25 / top 50</td><td class="n">6 / 18 / 41</td></tr>
+        <tr class="hl"><td>Iris, oxey place / Erg place</td><td class="n">1 / 1</td></tr>
+        <tr><td>Focal</td><td class="n">62 / 66</td></tr>
+        <tr><td>dhorf</td><td class="n">132 / 150</td></tr>
+      </tbody>
+    </table></div>
+    <p>Each weight that moved away from the stock preset has a mechanism behind it in the simulation:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>In Erg</th><th>In erg-150</th></tr></thead>
+      <tbody>
+        <tr><td>The middle finger reaches 31 mm away from the palm and is the strongest; its top key costs 12.3 mJ against 18.0 at the bottom.</td><td><code>finger_weights</code> middle 5, <code>finger_vertical</code> middle 7.74: the middle takes the most work and leans up.</td></tr>
+        <tr><td>The ring's top key costs 39.0 mJ against 21.0 at the bottom; the index's 26.9 against 12.9.</td><td><code>finger_vertical</code> ring 0.502, index 0.826: both lean down.</td></tr>
+        <tr><td>Neighbours bent opposite ways stand at most 23–27 mm apart; the hand and wrist pay for the rest.</td><td><code>scissors</code> −26.8, from 0.</td></tr>
+        <tr><td>Pinky and ring pull hardest on each other (0.55 and 0.40), and the pinky needs 72 ms to be ready.</td><td><code>pinky_ring_bigrams</code> −9.07, from −0.2.</td></tr>
+        <tr><td>Only a turn over pinky, ring and middle waits, 0.24 s; a turn through the index waits nothing.</td><td><code>bad_redirects</code> −11.3, <code>redirects</code> 0.</td></tr>
+        <tr><td>A hand's commands come one at a time from its own last key; a run in one direction keeps the stream moving.</td><td><code>onehands</code> +9.61, the largest reward.</td></tr>
+      </tbody>
+    </table></div>
+    <p>So the circle closes. Section five chose weights by what matters to my hands; Erg measures my hands; the two agree at ρ 0.971, and both put Iris first.</p>
+
+    <h2 id="try"><span class="num">09</span>Try it</h2>
+    <p>Iris has a small core that is easy to learn: four consonants and three vowels on the home rows, <code>z x , . /</code> where they always were. It costs the hand less than anything else I have measured, on a model built from a hand rather than from a table of weights. Try it. Click the box below and type on your usual QWERTY keyboard: your keys are remapped to Iris.</p>
+    <div class="trainer" tabindex="0" aria-label="Typing trainer: type on a QWERTY keyboard, keys are remapped to Iris" data-lines='["the hand that types this sentence is doing less work than you think.", "what, when, where, which, who and why all start with a roll.", "iris keeps z, x and the comma where your fingers expect them.", "the quick brown fox jumps over the lazy dog.", "a scissor is felt in the hand; a stretch is felt in the wrist."]'>
+      <p class="trainer-hint">Click here, then type. Backspace corrects. Needs a physical keyboard.</p>
+      <div class="trainer-target"></div>
+      <div class="trainer-board"></div>
+      <div class="trainer-stats"></div>
+    </div>
+    <p>To use it for real:</p>
+    <ul>
+      <li><a href="layouts/iris.dof"><code>layouts/iris.dof</code></a> loads into oxeylyzer and other analyzers that read the <code>.dof</code> format.</li>
+      <li>On a programmable keyboard, put the letters on the base layer. <a href="https://grobakh.github.io/corne-layout/">My W-Corne keymap</a> is a complete Vial setup built around Iris: symbols, navigation and system layers included.</li>
+    </ul>
+    <a class="xlink" href="https://grobakh.github.io/corne-layout/">
+      <span>
+        <span class="k">Where Iris lives</span>
+        <span class="t">The W-Corne keymap</span>
+        <span class="d">Four layers on 46 keys, no home-row mods, every layer explained.</span>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wide">
+    <span>Iris by <a href="https://github.com/grobakh">grobakh</a></span>
+    <span><a href="https://grobakh.github.io/corne-layout/">W-Corne keymap</a> · <a href="https://github.com/grobakh/iris">Source</a> · <a href="ru/" hreflang="ru">Русская версия</a></span>
+  </div>
+</footer>
+<script src="assets/try.js" defer></script>
+</body>
+</html>

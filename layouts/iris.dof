@@ -1,0 +1,13 @@
+{
+  "name": "Iris",
+  "authors": ["grobakh"],
+  "board": "colstag",
+  "layers": {
+    "main": [
+      "f l h w k  q p o u j",
+      "s r n t b  y c a e i",
+      "z x m d v  ' g , . /"
+    ]
+  },
+  "fingering": "traditional"
+}

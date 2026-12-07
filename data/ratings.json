@@ -1,0 +1,587 @@
+{
+ "field": 313,
+ "corpus": "iweb, 100 000 characters, 150 wpm",
+ "layouts": [
+  {
+   "name": "iris",
+   "erg_place": 1,
+   "erg_j": 1441.9,
+   "letters_place": 1,
+   "letters_j": 1489.3,
+   "esfb_pct": 0.874,
+   "late_pct": 7.13,
+   "parts_j": {
+    "press_j": 30.89,
+    "pull_j": 7.67,
+    "travel_j": 87.76,
+    "finger_elastic_j": 79.78,
+    "palm_elastic_j": 47.92,
+    "wrist_elastic_j": 27.93
+   },
+   "oxey_erg150_place": 1,
+   "oxey_stock_place": 188
+  },
+  {
+   "name": "graphite",
+   "erg_place": 5,
+   "erg_j": 1451.5,
+   "letters_place": 5,
+   "letters_j": 1497.6,
+   "esfb_pct": 1.039,
+   "late_pct": 6.78,
+   "parts_j": {
+    "press_j": 30.89,
+    "pull_j": 8.43,
+    "travel_j": 89.5,
+    "finger_elastic_j": 77.36,
+    "palm_elastic_j": 52.01,
+    "wrist_elastic_j": 26.13
+   },
+   "oxey_erg150_place": 2,
+   "oxey_stock_place": 6
+  },
+  {
+   "name": "gallium",
+   "erg_place": 54,
+   "erg_j": 1489.1,
+   "letters_place": 58,
+   "letters_j": 1536.4,
+   "esfb_pct": 1.046,
+   "late_pct": 6.74,
+   "parts_j": {
+    "press_j": 30.89,
+    "pull_j": 8.48,
+    "travel_j": 91.55,
+    "finger_elastic_j": 78.62,
+    "palm_elastic_j": 51.88,
+    "wrist_elastic_j": 30.72
+   },
+   "oxey_erg150_place": 40,
+   "oxey_stock_place": 8
+  },
+  {
+   "name": "focal",
+   "erg_place": 66,
+   "erg_j": 1497.4,
+   "letters_place": 69,
+   "letters_j": 1542.1,
+   "esfb_pct": 0.764,
+   "late_pct": 7.49,
+   "parts_j": {
+    "press_j": 30.89,
+    "pull_j": 8.45,
+    "travel_j": 88.94,
+    "finger_elastic_j": 81.51,
+    "palm_elastic_j": 58.16,
+    "wrist_elastic_j": 26.57
+   },
+   "oxey_erg150_place": 62,
+   "oxey_stock_place": 44
+  },
+  {
+   "name": "isrt",
+   "erg_place": 131,
+   "erg_j": 1579.1,
+   "letters_place": 86,
+   "letters_j": 1554.1,
+   "esfb_pct": 0.993,
+   "late_pct": 11.97,
+   "parts_j": {
+    "press_j": 31.45,
+    "pull_j": 12.02,
+    "travel_j": 106.24,
+    "finger_elastic_j": 72.14,
+    "palm_elastic_j": 56.05,
+    "wrist_elastic_j": 31.31
+   },
+   "oxey_erg150_place": 142,
+   "oxey_stock_place": 258
+  },
+  {
+   "name": "dhorf",
+   "erg_place": 150,
+   "erg_j": 1623.1,
+   "letters_place": 57,
+   "letters_j": 1536.0,
+   "esfb_pct": 0.773,
+   "late_pct": 8.09,
+   "parts_j": {
+    "press_j": 31.44,
+    "pull_j": 8.94,
+    "travel_j": 97.99,
+    "finger_elastic_j": 84.69,
+    "palm_elastic_j": 66.46,
+    "wrist_elastic_j": 30.09
+   },
+   "oxey_erg150_place": 132,
+   "oxey_stock_place": 168
+  },
+  {
+   "name": "mtgap30",
+   "erg_place": 157,
+   "erg_j": 1644.0,
+   "letters_place": 150,
+   "letters_j": 1603.3,
+   "esfb_pct": 1.304,
+   "late_pct": 9.34,
+   "parts_j": {
+    "press_j": 31.45,
+    "pull_j": 8.21,
+    "travel_j": 116.14,
+    "finger_elastic_j": 78.95,
+    "palm_elastic_j": 49.0,
+    "wrist_elastic_j": 38.96
+   },
+   "oxey_erg150_place": 151,
+   "oxey_stock_place": 255
+  },
+  {
+   "name": "canary",
+   "erg_place": 169,
+   "erg_j": 1669.2,
+   "letters_place": 152,
+   "letters_j": 1604.8,
+   "esfb_pct": 0.904,
+   "late_pct": 8.2,
+   "parts_j": {
+    "press_j": 31.45,
+    "pull_j": 8.74,
+    "travel_j": 106.3,
+    "finger_elastic_j": 85.65,
+    "palm_elastic_j": 59.98,
+    "wrist_elastic_j": 36.8
+   },
+   "oxey_erg150_place": 229,
+   "oxey_stock_place": 200
+  },
+  {
+   "name": "boo",
+   "erg_place": 182,
+   "erg_j": 1690.0,
+   "letters_place": 199,
+   "letters_j": 1645.2,
+   "esfb_pct": 1.226,
+   "late_pct": 12.44,
+   "parts_j": {
+    "press_j": 31.44,
+    "pull_j": 12.68,
+    "travel_j": 118.33,
+    "finger_elastic_j": 75.31,
+    "palm_elastic_j": 58.45,
+    "wrist_elastic_j": 33.83
+   },
+   "oxey_erg150_place": 174,
+   "oxey_stock_place": 271
+  },
+  {
+   "name": "sturdy",
+   "erg_place": 184,
+   "erg_j": 1694.3,
+   "letters_place": 154,
+   "letters_j": 1606.6,
+   "esfb_pct": 0.865,
+   "late_pct": 8.05,
+   "parts_j": {
+    "press_j": 31.44,
+    "pull_j": 8.7,
+    "travel_j": 97.21,
+    "finger_elastic_j": 84.72,
+    "palm_elastic_j": 75.91,
+    "wrist_elastic_j": 35.03
+   },
+   "oxey_erg150_place": 188,
+   "oxey_stock_place": 17
+  },
+  {
+   "name": "semimak",
+   "erg_place": 193,
+   "erg_j": 1705.5,
+   "letters_place": 176,
+   "letters_j": 1624.1,
+   "esfb_pct": 0.633,
+   "late_pct": 9.21,
+   "parts_j": {
+    "press_j": 31.45,
+    "pull_j": 9.63,
+    "travel_j": 109.72,
+    "finger_elastic_j": 92.93,
+    "palm_elastic_j": 54.08,
+    "wrist_elastic_j": 34.19
+   },
+   "oxey_erg150_place": 186,
+   "oxey_stock_place": 252
+  },
+  {
+   "name": "colemak_dh",
+   "erg_place": 228,
+   "erg_j": 1749.0,
+   "letters_place": 193,
+   "letters_j": 1638.4,
+   "esfb_pct": 1.256,
+   "late_pct": 12.19,
+   "parts_j": {
+    "press_j": 31.45,
+    "pull_j": 10.97,
+    "travel_j": 131.86,
+    "finger_elastic_j": 76.97,
+    "palm_elastic_j": 66.61,
+    "wrist_elastic_j": 28.56
+   },
+   "oxey_erg150_place": 210,
+   "oxey_stock_place": 281
+  },
+  {
+   "name": "colemak",
+   "erg_place": 287,
+   "erg_j": 1948.6,
+   "letters_place": 283,
+   "letters_j": 1841.7,
+   "esfb_pct": 1.256,
+   "late_pct": 12.06,
+   "parts_j": {
+    "press_j": 31.45,
+    "pull_j": 11.13,
+    "travel_j": 131.11,
+    "finger_elastic_j": 80.61,
+    "palm_elastic_j": 104.93,
+    "wrist_elastic_j": 30.0
+   },
+   "oxey_erg150_place": 278,
+   "oxey_stock_place": 283
+  },
+  {
+   "name": "halmak",
+   "erg_place": 290,
+   "erg_j": 1970.9,
+   "letters_place": 287,
+   "letters_j": 1893.8,
+   "esfb_pct": 2.916,
+   "late_pct": 10.98,
+   "parts_j": {
+    "press_j": 31.45,
+    "pull_j": 8.06,
+    "travel_j": 187.38,
+    "finger_elastic_j": 80.42,
+    "palm_elastic_j": 35.69,
+    "wrist_elastic_j": 35.21
+   },
+   "oxey_erg150_place": 296,
+   "oxey_stock_place": 296
+  },
+  {
+   "name": "workman",
+   "erg_place": 292,
+   "erg_j": 2066.2,
+   "letters_place": 292,
+   "letters_j": 2014.9,
+   "esfb_pct": 2.973,
+   "late_pct": 12.42,
+   "parts_j": {
+    "press_j": 31.45,
+    "pull_j": 11.62,
+    "travel_j": 187.65,
+    "finger_elastic_j": 82.21,
+    "palm_elastic_j": 63.03,
+    "wrist_elastic_j": 27.05
+   },
+   "oxey_erg150_place": 282,
+   "oxey_stock_place": 298
+  },
+  {
+   "name": "dvorak",
+   "erg_place": 300,
+   "erg_j": 2530.2,
+   "letters_place": 300,
+   "letters_j": 2512.3,
+   "esfb_pct": 2.804,
+   "late_pct": 10.31,
+   "parts_j": {
+    "press_j": 31.44,
+    "pull_j": 7.8,
+    "travel_j": 183.14,
+    "finger_elastic_j": 97.11,
+    "palm_elastic_j": 139.34,
+    "wrist_elastic_j": 40.35
+   },
+   "oxey_erg150_place": 298,
+   "oxey_stock_place": 290
+  },
+  {
+   "name": "qwerty",
+   "erg_place": 308,
+   "erg_j": 4827.6,
+   "letters_place": 308,
+   "letters_j": 4882.1,
+   "esfb_pct": 6.42,
+   "late_pct": 16.03,
+   "parts_j": {
+    "press_j": 31.45,
+    "pull_j": 15.23,
+    "travel_j": 461.27,
+    "finger_elastic_j": 171.02,
+    "palm_elastic_j": 218.84,
+    "wrist_elastic_j": 73.71
+   },
+   "oxey_erg150_place": 308,
+   "oxey_stock_place": 308
+  }
+ ],
+ "sensitivity": [
+  {
+   "variant": "model as is",
+   "iris_place": 1,
+   "graphite": 5,
+   "focal": 66,
+   "dhorf": 150,
+   "iris_j": 1441.9
+  },
+  {
+   "variant": "finger mass x0.5",
+   "iris_place": 2,
+   "graphite": 17,
+   "focal": 64,
+   "dhorf": 149,
+   "iris_j": 1339.9
+  },
+  {
+   "variant": "finger reach x0.5",
+   "iris_place": 34,
+   "graphite": 2,
+   "focal": 48,
+   "dhorf": 149,
+   "iris_j": 4071.6
+  },
+  {
+   "variant": "pushes back x0.5",
+   "iris_place": 2,
+   "graphite": 16,
+   "focal": 72,
+   "dhorf": 148,
+   "iris_j": 1224.4
+  },
+  {
+   "variant": "hold x0.5",
+   "iris_place": 10,
+   "graphite": 6,
+   "focal": 70,
+   "dhorf": 168,
+   "iris_j": 1271.9
+  },
+  {
+   "variant": "hand mass x0.5",
+   "iris_place": 1,
+   "graphite": 7,
+   "focal": 64,
+   "dhorf": 154,
+   "iris_j": 1406.9
+  },
+  {
+   "variant": "wrist stiffness x0.5",
+   "iris_place": 1,
+   "graphite": 7,
+   "focal": 75,
+   "dhorf": 157,
+   "iris_j": 1378.4
+  },
+  {
+   "variant": "forearm x0.5",
+   "iris_place": 2,
+   "graphite": 4,
+   "focal": 68,
+   "dhorf": 150,
+   "iris_j": 1426.0
+  },
+  {
+   "variant": "aim tolerance x0.5",
+   "iris_place": 1,
+   "graphite": 3,
+   "focal": 67,
+   "dhorf": 148,
+   "iris_j": 1566.5
+  },
+  {
+   "variant": "palm spread x0.5",
+   "iris_place": 10,
+   "graphite": 11,
+   "focal": 61,
+   "dhorf": 142,
+   "iris_j": 1332.9
+  },
+  {
+   "variant": "sags home x0.5",
+   "iris_place": 2,
+   "graphite": 4,
+   "focal": 60,
+   "dhorf": 149,
+   "iris_j": 1481.6
+  },
+  {
+   "variant": "coupling x0.5",
+   "iris_place": 2,
+   "graphite": 5,
+   "focal": 69,
+   "dhorf": 150,
+   "iris_j": 1402.3
+  },
+  {
+   "variant": "switch force x0.5",
+   "iris_place": 1,
+   "graphite": 5,
+   "focal": 69,
+   "dhorf": 150,
+   "iris_j": 1340.6
+  },
+  {
+   "variant": "finger mass x2",
+   "iris_place": 5,
+   "graphite": 2,
+   "focal": 68,
+   "dhorf": 160,
+   "iris_j": 1640.5
+  },
+  {
+   "variant": "finger reach x2",
+   "iris_place": 11,
+   "graphite": 69,
+   "focal": 66,
+   "dhorf": 131,
+   "iris_j": 879.1
+  },
+  {
+   "variant": "pushes back x2",
+   "iris_place": 5,
+   "graphite": 4,
+   "focal": 63,
+   "dhorf": 153,
+   "iris_j": 1876.8
+  },
+  {
+   "variant": "hold x2",
+   "iris_place": 45,
+   "graphite": 2,
+   "focal": 105,
+   "dhorf": 146,
+   "iris_j": 2583.9
+  },
+  {
+   "variant": "hand mass x2",
+   "iris_place": 2,
+   "graphite": 3,
+   "focal": 65,
+   "dhorf": 147,
+   "iris_j": 1496.3
+  },
+  {
+   "variant": "wrist stiffness x2",
+   "iris_place": 5,
+   "graphite": 6,
+   "focal": 57,
+   "dhorf": 146,
+   "iris_j": 1568.8
+  },
+  {
+   "variant": "forearm x2",
+   "iris_place": 3,
+   "graphite": 5,
+   "focal": 63,
+   "dhorf": 149,
+   "iris_j": 1467.3
+  },
+  {
+   "variant": "aim tolerance x2",
+   "iris_place": 2,
+   "graphite": 24,
+   "focal": 72,
+   "dhorf": 155,
+   "iris_j": 1215.1
+  },
+  {
+   "variant": "palm spread x2",
+   "iris_place": 4,
+   "graphite": 22,
+   "focal": 84,
+   "dhorf": 162,
+   "iris_j": 1659.7
+  },
+  {
+   "variant": "sags home x2",
+   "iris_place": 1,
+   "graphite": 5,
+   "focal": 75,
+   "dhorf": 154,
+   "iris_j": 1413.2
+  },
+  {
+   "variant": "coupling x2",
+   "iris_place": 2,
+   "graphite": 3,
+   "focal": 62,
+   "dhorf": 159,
+   "iris_j": 1675.9
+  },
+  {
+   "variant": "switch force x2",
+   "iris_place": 1,
+   "graphite": 5,
+   "focal": 66,
+   "dhorf": 150,
+   "iris_j": 1643.4
+  },
+  {
+   "variant": "no coupling",
+   "iris_place": 2,
+   "graphite": 5,
+   "focal": 70,
+   "dhorf": 150,
+   "iris_j": 1379.5
+  },
+  {
+   "variant": "no readiness",
+   "iris_place": 1,
+   "graphite": 28,
+   "focal": 71,
+   "dhorf": 149,
+   "iris_j": 1351.6
+  },
+  {
+   "variant": "no jumped-over",
+   "iris_place": 1,
+   "graphite": 5,
+   "focal": 67,
+   "dhorf": 152,
+   "iris_j": 1435.6
+  },
+  {
+   "variant": "60 wpm",
+   "iris_place": 10,
+   "graphite": 7,
+   "focal": 70,
+   "dhorf": 169,
+   "iris_j": 1063.4
+  },
+  {
+   "variant": "90 wpm",
+   "iris_place": 1,
+   "graphite": 4,
+   "focal": 69,
+   "dhorf": 155,
+   "iris_j": 1166.7
+  },
+  {
+   "variant": "120 wpm",
+   "iris_place": 1,
+   "graphite": 19,
+   "focal": 70,
+   "dhorf": 148,
+   "iris_j": 1299.0
+  },
+  {
+   "variant": "180 wpm",
+   "iris_place": 3,
+   "graphite": 11,
+   "focal": 63,
+   "dhorf": 147,
+   "iris_j": 1725.5
+  }
+ ]
+}
