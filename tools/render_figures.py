@@ -28,6 +28,7 @@ CYCLE = "#4a9bf0"
 FINGERS = {"pinky": "#9887ef", "ring": "#00a888", "middle": "#338ced", "index": "#d28e05"}
 FINGER_OF_COL = ["pinky", "ring", "middle", "index", "index", "index", "index", "middle", "ring", "pinky"]
 RAMP = ["#0e3d7e", "#0f4a96", "#1757ac", "#1b64be", "#2370cd", "#257de0", "#338ced", "#519ced", "#6aabf1", "#84b9f3", "#9dc8f7", "#b6d5f8", "#cce3fd"]
+HEAT = ["#004296", "#1b4a93", "#2d5290", "#3d588c", "#4b5f89", "#596485", "#676a80", "#816a79", "#996971", "#b16669", "#c7625f", "#de5b54", "#f45246"]
 SANS = "-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Helvetica Neue, sans-serif"
 MONO = "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
@@ -96,20 +97,14 @@ def fig_layout():
                 continue
             v = USAGE[ch]
             t = shade(v)
-            fill = RAMP[min(len(RAMP) - 1, max(0, round(t * (len(RAMP) - 1))))]
-            ink = "#0b0e13" if t > 0.62 else INK
+            fill = HEAT[min(len(HEAT) - 1, max(0, round(t * (len(HEAT) - 1))))]
+            ink = INK
             body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{KEY}" height="{KEY}" rx="10" fill="{fill}"><title>{esc(ch)}: {v:.2f} %</title></rect>')
             body.append(text(x + KEY / 2, y + KEY / 2 - 7, ch, 26, ink, 650, family=MONO))
             body.append(text(x + KEY / 2, y + KEY / 2 + 16, f"{v:.1f}", 11, ink, 500, family=MONO))
-    sy = y0 + bh + 30
-    sw = bw * 0.6
-    sx = x0 + (bw - sw) / 2
-    for k, c in enumerate(RAMP):
-        body.append(f'<rect x="{sx + k * sw / len(RAMP):.1f}" y="{sy:.1f}" width="{sw / len(RAMP) + 0.5:.1f}" height="8" fill="{c}"/>')
-    for v in (0.2, 1, 5):
-        body.append(text(sx + shade(v) * sw, sy + 24, f"{v:g} %", 12, MUTED, 500))
-    body.append(text(x0 + bw / 2, sy + 50, "share of keystrokes, shai corpus · punctuation not counted, apostrophe counted", 13, MUTED, 500))
-    return svg(bw + 2 * PAD, sy + 74, body, "The Iris layout as a heat map of key usage")
+    sy = y0 + bh + 34
+    body.append(text(x0 + bw / 2, sy, "share of keystrokes, shai corpus · punctuation not counted, apostrophe counted", 13, MUTED, 500))
+    return svg(bw + 2 * PAD, sy + 28, body, "The Iris layout as a heat map of key usage")
 
 
 CORE_GROUPS = {"consonants": {(1, 0), (1, 1), (1, 2), (1, 3)}, "vowels": {(1, 7), (1, 8), (1, 9), (0, 7), (0, 8)},
