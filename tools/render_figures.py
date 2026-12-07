@@ -102,9 +102,7 @@ def fig_layout():
             body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{KEY}" height="{KEY}" rx="10" fill="{fill}"><title>{esc(ch)}: {v:.2f} %</title></rect>')
             body.append(text(x + KEY / 2, y + KEY / 2 - 7, ch, 26, ink, 650, family=MONO))
             body.append(text(x + KEY / 2, y + KEY / 2 + 16, f"{v:.1f}", 11, ink, 500, family=MONO))
-    sy = y0 + bh + 34
-    body.append(text(x0 + bw / 2, sy, "share of keystrokes, shai corpus · punctuation not counted, apostrophe counted", 13, MUTED, 500))
-    return svg(bw + 2 * PAD, sy + 28, body, "The Iris layout as a heat map of key usage")
+    return svg(bw + 2 * PAD, bh + 2 * PAD, body, "The Iris layout as a heat map of key usage")
 
 
 CORE_GROUPS = {"consonants": {(1, 0), (1, 1), (1, 2), (1, 3)}, "vowels": {(1, 7), (1, 8), (1, 9), (0, 7), (0, 8)},
