@@ -32,6 +32,11 @@
 </header>
 
 <main>
+  <section class="wide lead-figure">
+    <figure>
+      <img src="../assets/iris.svg" alt="Раскладка Iris на клавиатуре с колоночным сдвигом. Левая рука: f l h w k, s r n t b, z x m d v. Правая: q p o u j, y c a e i, апостроф g запятая точка слэш. Клавиши подкрашены по пальцам.">
+    </figure>
+  </section>
   <section class="hero">
     <p class="eyebrow">Английская алфавитная раскладка · колоночный сдвиг</p>
     <h1><span class="grad">Iris</span></h1>
@@ -43,11 +48,6 @@
     </div>
   </section>
 
-  <section class="wide">
-    <figure>
-      <img src="../assets/iris.svg" alt="Раскладка Iris на клавиатуре с колоночным сдвигом. Левая рука: f l h w k, s r n t b, z x m d v. Правая: q p o u j, y c a e i, апостроф g запятая точка слэш. Клавиши подкрашены по пальцам.">
-    </figure>
-  </section>
 
   <div class="col">
 <pre class="grid30">f l h w k  q p o u j
@@ -61,6 +61,8 @@ z x m d v  ' g , . /</pre>
       <li><b>Чередование</b>31,1 %</li>
       <li><b>Клавиатура</b>сплит с колоночным сдвигом</li>
     </ul>
+    <p class="counts">Пунктуация не учитывается. Апостроф учитывается.</p>
+    <p class="counts-note">Все цифры на этой странице не включают <code>, . /</code> и остальную пунктуацию и считают <code>'</code> буквой, если не сказано иное.</p>
     <ol class="toc">
       <li><a href="#core"><span>01</span>Ядро</a></li>
       <li><a href="#requirement"><span>02</span>s и c порознь</a></li>
@@ -69,7 +71,7 @@ z x m d v  ' g , . /</pre>
       <li><a href="#tuning"><span>05</span>Настройка оценки</a></li>
       <li><a href="#erg"><span>06</span>Erg, симулятор</a></li>
       <li><a href="#result"><span>07</span>Что говорит Erg</a></li>
-      <li><a href="#bridge"><span>08</span>От Erg к oxey</a></li>
+      <li><a href="#bridge"><span>08</span>От Erg к oxeylyzer</a></li>
       <li><a href="#try"><span>09</span>Попробовать</a></li>
     </ol>
 
@@ -96,7 +98,8 @@ z x m d v  ' g , . /</pre>
     <p><code>z</code> и <code>x</code> остаются на клавишах QWERTY, и <kbd>⌘Z</kbd> с <kbd>⌘X</kbd> там, где их ждёт рука. <code>, . /</code> остаются в нижнем ряду правой руки. У этого есть цена, и её стоит назвать: <code>e</code> и <code>.</code> делят безымянный палец, а <code>e.</code> — это 0,195 % биграмм. С учётом пунктуации доля однопальцевых биграмм у Iris растёт с 0,706 % до 0,965 %, в основном из-за этой пары. Пунктуацию я всё равно оставляю.</p>
 
     <h2 id="requirement"><span class="num">02</span>Ещё одно правило: s и c порознь</h2>
-    <p>До поиска поверх ядра есть одно ограничение: <code>s</code> и <code>c</code> не делят палец. Они встречаются часто — <em>school</em>, <em>describe</em>, <em>discuss</em>, <em>physics</em>, <em>economics</em> — и палец, который набирает обе, платит за каждое из этих слов. Когда <code>c</code> на правом указательном рядом с <code>a</code>, и <code>sc</code>, и <code>cs</code> становятся чередованием.</p>
+    <p>До поиска поверх ядра есть одно ограничение: <code>s</code> и <code>c</code> не делят палец. Они встречаются часто — <em>school</em>, <em>describe</em>, <em>discuss</em>, <em>physics</em>, <em>economics</em>; на корпусе iweb <code>sc</code> и <code>cs</code> вместе дают 0,16 % всех буквенных пар.</p>
+    <p>Здесь Iris расходится с тремя известными недавними раскладками. <a href="https://github.com/rdavison/graphite-layout">Graphite</a>, <a href="https://github.com/GalileoBlues/Gallium">Gallium</a> и <a href="https://dreymar.colemak.org/layers-base.html#questing-for-the-gral">Gralmak</a> делят левый домашний ряд <code>n r t s g</code> и ставят <code>c</code> на тот же указательный, что и <code>s</code>: под ней в Graphite и Gralmak, над ней в Gallium. Во всех трёх каждая <code>sc</code> и каждая <code>cs</code> — однопальцевая пара; DreymaR, который сам печатает на Gralmak, называет <code>sc</code> среди неудобных пар Graphite, с которыми выручает альтернативная аппликатура. Iris ставит <code>c</code> на правый указательный рядом с <code>a</code>, и обе пары становятся чередованием.</p>
     <p>Закрепите ядро, разведите <code>s</code> и <code>c</code>, и оставшиеся шестнадцать букв встают так:</p>
 <pre class="grid30">f l h w k  q p o u j
 s r n t b  y c a e i
@@ -104,43 +107,54 @@ z x m d v  ' g , . /</pre>
     <p>Это Iris.</p>
 
     <h2 id="numbers"><span class="num">03</span>Iris в цифрах</h2>
-    <p>Статистика в том виде, в каком её печатает <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a>, на его английском корпусе (<code>shai</code>), для тридцати буквенных клавиш. Проценты — доли всех биграмм или триграмм; про саму оценку — дальше.</p>
-<pre class="repl"><span class="k">iris</span>
-<span class="k">Sfb:</span>               <span class="v">0.706%</span>
-<span class="k">Dsfb:</span>              <span class="v">6.052%</span>
-<span class="k">Scissors:</span>          <span class="v">0.354%</span>
-<span class="k">Lsbs:</span>              <span class="v">1.060%</span>
-<span class="k">Pinky Ring Bigrams:</span> <span class="v">0.591%</span>
-<span class="k">Inrolls:</span>           <span class="v">8.078%</span>
-<span class="k">Outrolls:</span>          <span class="v">12.020%</span>
-<span class="k">Switch Inrolls:</span>    <span class="v">12.059%</span>
-<span class="k">Switch Outrolls:</span>   <span class="v">5.773%</span>
-<span class="k">Onehands:</span>          <span class="v">1.298%</span>
-<span class="k">Alternates:</span>        <span class="v">31.103%</span>
-<span class="k">Alternates (sfs):</span>  <span class="v">7.623%</span>
-<span class="k">Redirects:</span>         <span class="v">2.897%</span>
-<span class="k">Redirects Sfs:</span>     <span class="v">0.977%</span>
-<span class="k">Bad Redirects:</span>     <span class="v">0.133%</span>
-<span class="k">Bad Redirects Sfs:</span> <span class="v">0.073%</span>
-<span class="k">Bad Sfbs:</span>          <span class="v">1.169%</span>
-<span class="k">Sft:</span>               <span class="v">0.064%</span></pre>
+    <p>Статистика в том виде, в каком её печатает <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a>, на его английском корпусе (<code>shai</code>), для тридцати буквенных клавиш, а рядом с Iris — Whorf, Focal и Graphite в том виде, в каком их задают файлы раскладок из комплекта <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a>. Клавиши <code>, . /</code> оставлены пустыми, поэтому пунктуация не учитывается; <code>'</code> стоит на буквенной клавише и учитывается. Проценты — доли всех биграмм или триграмм; про саму оценку — дальше.</p>
+<pre class="repl"><span class="k">                    iris     whorf    focal    graphite</span>
+<span class="k">Sfb:</span>                <span class="v">0.706%   0.591%   0.677%   0.880%</span>
+<span class="k">Dsfb:</span>               <span class="v">6.052%   5.313%   6.221%   5.344%</span>
+<span class="k">Scissors:</span>           <span class="v">0.354%   1.927%   1.067%   0.717%</span>
+<span class="k">Lsbs:</span>               <span class="v">1.060%   2.395%   1.313%   1.134%</span>
+<span class="k">Pinky Ring Bigrams:</span> <span class="v">0.591%   0.549%   0.421%   0.354%</span>
+<span class="k">Inrolls:</span>            <span class="v">8.078%   7.726%   7.686%   6.811%</span>
+<span class="k">Outrolls:</span>           <span class="v">12.020%  13.859%  13.956%  11.635%</span>
+<span class="k">Switch Inrolls:</span>     <span class="v">12.059%  12.877%  13.330%  12.401%</span>
+<span class="k">Switch Outrolls:</span>    <span class="v">5.773%   6.024%   5.929%   8.868%</span>
+<span class="k">Onehands:</span>           <span class="v">1.298%   1.403%   1.264%   1.563%</span>
+<span class="k">Alternates:</span>         <span class="v">31.103%  28.478%  28.376%  30.993%</span>
+<span class="k">Alternates (sfs):</span>   <span class="v">7.623%   6.193%   7.560%   6.968%</span>
+<span class="k">Redirects:</span>          <span class="v">2.897%   3.910%   2.612%   1.542%</span>
+<span class="k">Redirects Sfs:</span>      <span class="v">0.977%   1.637%   1.129%   0.694%</span>
+<span class="k">Bad Redirects:</span>      <span class="v">0.133%   0.092%   0.119%   0.236%</span>
+<span class="k">Bad Redirects Sfs:</span>  <span class="v">0.073%   0.078%   0.070%   0.098%</span>
+<span class="k">Bad Sfbs:</span>           <span class="v">1.169%   1.164%   1.224%   1.547%</span>
+<span class="k">Sft:</span>                <span class="v">0.064%   0.062%   0.046%   0.068%</span></pre>
     <div class="callout">
       <span class="label">esfb</span>
-      <p><strong>0,874 %</strong>: однопальцевые буквенные пары, делённые на все буквенные пары, на отрывке в 100 000 символов из корпуса <strong>iweb</strong> (очищенная выборка Шая Коулмана, 2,2 млн символов). Считаются только буквы и апостроф; пара — это две разные буквы на одном пальце без пробела между ними. От <code>Sfb</code> oxeylyzer она отличается, потому что отличаются текст и знаменатель.</p>
+      <p><strong>0,874 %</strong>: однопальцевые буквенные пары, делённые на все буквенные пары, на отрывке в 100 000 символов из корпуса <strong>iweb</strong> (очищенная выборка Шая Коулмана, 2,2 млн символов). Считаются только буквы и апостроф; пара — это две разные буквы на одном пальце без пробела между ними. От <code>Sfb</code> <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> она отличается, потому что отличаются текст и знаменатель.</p>
     </div>
 
     <h2 id="focal"><span class="num">04</span>Iris и Focal</h2>
-    <p><a href="https://github.com/Keyhabit/Focal-keyboard-layout">Focal</a> — ближайший публичный родственник Iris: те же <code>s r n t</code>, те же <code>c a e i</code>, те же <code>o u</code>. Раскладки различаются пятью клавишами.</p>
+    <p><a href="https://github.com/Keyhabit/Focal-keyboard-layout">Focal</a> — ближайший публичный родственник Iris: те же <code>s r n t</code>, те же <code>c a e i</code>, те же <code>o u</code>. Раскладки различаются пятью клавишами, и от одной к другой ведут два хода: обмен и круговая перестановка.</p>
   </div>
   <figure class="bleed">
-    <img src="../assets/focal-iris.svg" alt="Сверху Focal, снизу Iris. Различаются пять клавиш: f, w, p, v и g.">
+    <img src="../assets/focal-iris.svg" alt="Сверху Focal, снизу Iris. Оранжевым — w и g меняются местами. Синим — f, v и p сдвигаются по кругу: f встаёт на место v, v на место p, p на место f.">
   </figure>
   <div class="col">
-    <p>Iris переносит <code>w</code> на верхнюю клавишу левого указательного. Из одного этого хода следуют три вещи:</p>
+    <p>Цифры под каждым ходом — для Focal, в котором сделан только этот ход, на том же корпусе и с теми же настройками; доли пар — от всех биграмм.</p>
+    <h3><i class="swatch swap"></i>Обмен: w ↔ g</h3>
+    <p><code>w</code> уходит с нижней клавиши правого указательного на верхнюю клавишу левого указательного; <code>g</code> — в обратную сторону.</p>
     <ul>
-      <li><code>wh</code> становится роллом по верхнему ряду, с указательного на средний.</li>
-      <li><code>ow</code>, <code>wo</code> и <code>ew</code>, которые на правой руке Focal были ножницами, становятся чередованием.</li>
-      <li><code>p</code> уходит на правый указательный, и <code>ph</code> перестаёт быть ножницами, а <code>pt</code> — однопальцевой парой.</li>
+      <li>Ножницы 1,07 → 0,72 %. Уходит <code>ow</code> / <code>wo</code> (0,58 %), самые частые ножницы Focal; на их клавиши встаёт <code>og</code> / <code>go</code> (0,24 %).</li>
+      <li>Чередование 28,4 → 30,1 %, а <code>wh</code> становится роллом по верхнему ряду, с указательного на средний.</li>
+      <li>Цена: Sfb 0,677 → 0,726 %. <code>wt</code> становится однопальцевой парой (0,08 %), <code>gd</code> перестаёт ею быть (0,03 %).</li>
+    </ul>
+    <h3><i class="swatch cycle"></i>Круговая перестановка: f → v → p → f</h3>
+    <p><code>f</code> встаёт на место <code>v</code> над левым мизинцем, <code>v</code> — на место <code>p</code>, внутреннюю нижнюю клавишу левого указательного, <code>p</code> — на место <code>f</code>, верхнюю клавишу правого указательного.</p>
+    <ul>
+      <li>Ножницы 1,07 → 0,70 %. Вместе с <code>p</code> с внутренней нижней клавиши левого указательного уходят <code>lp</code> / <code>pl</code> (0,33 %) и <code>hp</code> / <code>ph</code> (0,07 %); <code>v</code> на этой клавише добавляет только <code>lv</code> (0,03 %).</li>
+      <li>Боковые растяжки 1,31 → 1,06 %. Уходят <code>mp</code> / <code>pm</code> (0,23 %) и <code>hp</code> / <code>ph</code>, приходит <code>nv</code> (0,05 %).</li>
+      <li>Sfb 0,677 → 0,650 %. <code>pt</code> / <code>tp</code> (0,08 %) перестаёт быть однопальцевой парой, <code>py</code> (0,03 %) становится ею.</li>
+      <li>Чередование 28,4 → 29,4 %.</li>
+      <li>Цена: пары мизинец–безымянный 0,42 → 0,59 %. <code>f</code> над мизинцем делает такой парой <code>fr</code> (0,23 %), а у Focal здесь была <code>vr</code> (0,06 %).</li>
     </ul>
     <p>Заметная пара ножниц у Iris осталась одна: <code>go</code> / <code>og</code>. Вот как обе выглядят рядом с тремя другими известными раскладками, тот же корпус, тридцать буквенных клавиш:</p>
     <div class="tablewrap"><table>
@@ -174,7 +188,7 @@ z x m d v  ' g , . /</pre>
   <div class="col">
 
     <h2 id="tuning"><span class="num">05</span>Настройка оценки</h2>
-    <p>oxeylyzer ранжирует раскладки взвешенной суммой: каждая статистика выше умножается на вес, и всё складывается. Веса — дело вкуса, а вкус решает порядок. Со стандартным пресетом <code>oxey</code> Iris стоит <strong>188-й</strong> из 313 раскладок моей коллекции. Этот пресет ставит нулевую цену ножницам и боковым растяжкам и почти не замечает пар мизинец–безымянный, так что то, в чём Iris хороша, не приносит ничего.</p>
+    <p><a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> ранжирует раскладки взвешенной суммой: каждая статистика выше умножается на вес, и всё складывается. Веса — дело вкуса, а вкус решает порядок. Со стандартным пресетом <code>oxey</code> Iris стоит <strong>188-й</strong> из 313 раскладок моей коллекции. Этот пресет ставит нулевую цену ножницам и боковым растяжкам и почти не замечает пар мизинец–безымянный, так что то, в чём Iris хороша, не приносит ничего.</p>
     <p>Поэтому я выставил веса по тому, что важно моим рукам. Профиль называется <code>erg-150</code>:</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Вес</th><th class="n">стандарт</th><th class="n">erg-150</th><th class="bars">erg-150, штраф ← · → награда</th></tr></thead>
@@ -207,7 +221,7 @@ z x m d v  ' g , . /</pre>
     </table></div>
     <p>Штраф за боковое движение — 1,86, множитель диагонали — 1,14. С этими весами порядок меняется полностью:</p>
     <div class="tablewrap"><table>
-      <thead><tr><th>Раскладка</th><th class="n">стандартный oxey</th><th class="n">erg-150</th></tr></thead>
+      <thead><tr><th>Раскладка</th><th class="n">стандартный пресет</th><th class="n">erg-150</th></tr></thead>
       <tbody>
         <tr class="hl"><td>Iris</td><td class="n">188</td><td class="n">1</td></tr>
         <tr><td>Graphite</td><td class="n">6</td><td class="n">2</td></tr>
@@ -221,7 +235,7 @@ z x m d v  ' g , . /</pre>
     <h2 id="erg"><span class="num">06</span>Erg: напечатать, а не взвесить</h2>
     <p>Любая n-граммная оценка считает паттерны — однопальцевые пары, роллы, ножницы — и умножает их на веса, которые кто-то выбрал. Веса и есть весь аргумент, и предыдущий раздел показывает, насколько далеко они двигают раскладку. <strong>Erg</strong> делает другое. Он берёт упорядоченный текст и печатает его, нажатие за нажатием, на модели одной руки, построенной по измерениям этой самой руки, и сообщает, сколько набор стоил в джоулях. Ничто в нём не называется однопальцевой биграммой, роллом или растяжкой. Эти затраты <em>возникают сами</em> из пальцев, у которых есть масса, сухожилий, которые тянут соседей, запястья, которое гнётся, и нервной системы, которая отдаёт по одной команде за раз.</p>
     <p>Напечатать честнее, чем посчитать по формуле, по простой причине: формула видит пары и тройки, а рука несёт всю свою историю. Где рука стоит на сороковом нажатии, зависит от нажатий с первого по тридцать девятое. Каждая величина в движке несёт единицу СИ, которую проверяет компилятор, так что миллиметр нельзя сложить с граммом.</p>
-    <p>Движок работает в моём форке oxeylyzer. Он собран слоями, от железа до метаболизма:</p>
+    <p>Движок работает в моём форке <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a>. Он собран слоями, от железа до метаболизма:</p>
 
     <div class="layers">
       <div class="layer"><h4>Клавиатура</h4><p>Геометрия W-Corne: 10 колонок, 3 ряда, 18 мм между колонками и 17 мм между рядами (посадочное место Choc). Свитчи Kailh Choc low-profile silent, сила по опубликованной кривой.</p></div>
@@ -383,14 +397,14 @@ z x m d v  ' g , . /</pre>
   <div class="col">
     <p>Iris первая в 10 из 31 и в пятёрке в 25. Худшие места дают два числа, которые важнее всего именно для неё: удвоенное время удержания клавиши ставит её 45-й, уполовиненная досягаемость — 34-й. Во всех 31 она впереди Focal (с 48-го по 105-е) и dhorf (с 131-го по 169-е), а Graphite обходит в 25.</p>
 
-    <h2 id="bridge"><span class="num">08</span>От Erg к oxey</h2>
+    <h2 id="bridge"><span class="num">08</span>От Erg к <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a></h2>
     <p>Поиск через Erg заново печатает весь текст на каждый пробный ход; n-граммная оценка обновляется за микросекунды, а генератору нужно именно это. Поэтому полезный вопрос — говорят ли веса <code>erg-150</code> из пятого раздела то же самое, что и симуляция. По всем 313 раскладкам — да:</p>
     <div class="tablewrap"><table>
       <thead><tr><th>erg-150 против Erg</th><th class="n">значение</th></tr></thead>
       <tbody>
         <tr><td>Ранговая корреляция Спирмена</td><td class="n">+0.971</td></tr>
         <tr><td>общих в топ-10 / топ-25 / топ-50</td><td class="n">6 / 18 / 41</td></tr>
-        <tr class="hl"><td>Iris, место в oxey / в Erg</td><td class="n">1 / 1</td></tr>
+        <tr class="hl"><td>Iris, место в <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> / в Erg</td><td class="n">1 / 1</td></tr>
         <tr><td>Focal</td><td class="n">62 / 66</td></tr>
         <tr><td>dhorf</td><td class="n">132 / 150</td></tr>
       </tbody>
@@ -419,7 +433,7 @@ z x m d v  ' g , . /</pre>
     </div>
     <p>Чтобы пользоваться всерьёз:</p>
     <ul>
-      <li><a href="../layouts/iris.dof"><code>layouts/iris.dof</code></a> загружается в oxeylyzer и другие анализаторы, которые читают формат <code>.dof</code>.</li>
+      <li><a href="../layouts/iris.dof"><code>layouts/iris.dof</code></a> загружается в <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> и другие анализаторы, которые читают формат <code>.dof</code>.</li>
       <li>На программируемой клавиатуре положите буквы на основной слой. <a href="https://grobakh.github.io/corne-layout/ru/">Моя раскладка для W-Corne</a> — полный сетап Vial вокруг Iris, со слоями символов, навигации и системы.</li>
     </ul>
     <a class="xlink" href="https://grobakh.github.io/corne-layout/ru/">

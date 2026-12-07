@@ -68,3 +68,13 @@ td.bars { width: 34%; }
 .tkey.next { background: rgba(167, 150, 255, 0.18); border-color: var(--accent); color: #fff; }
 .tkey.down { transform: translateY(2px); background: var(--accent); color: #120d24; }
 .trainer-stats { font: 600 13px/1 var(--mono); color: var(--muted); margin-top: 16px; text-align: right; min-height: 13px; }
+
+.lead-figure { padding-top: 36px; }
+.lead-figure figure { margin: 0; }
+.lead-figure + .hero { padding-top: 48px; }
+
+.counts { font-size: 22px; line-height: 1.4; font-weight: 700; color: var(--ink); margin: 26px 0 6px; letter-spacing: -0.01em; }
+.counts-note { font-size: 15px; color: var(--muted); margin: 0; }
+h3 .swatch { display: inline-block; width: 14px; height: 14px; margin-right: 12px; vertical-align: 1px; border-radius: 4px; border: 2px solid; }
+.swatch.swap { background: #4a3324; border-color: #e07b2e; }
+.swatch.cycle { background: #23344a; border-color: #4a9bf0; }

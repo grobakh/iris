@@ -32,6 +32,11 @@
 </header>
 
 <main>
+  <section class="wide lead-figure">
+    <figure>
+      <img src="assets/iris.svg" alt="The Iris layout on a column-staggered board. Left hand: f l h w k, s r n t b, z x m d v. Right hand: q p o u j, y c a e i, apostrophe g comma period slash. Keys are tinted by finger.">
+    </figure>
+  </section>
   <section class="hero">
     <p class="eyebrow">English alpha layout · column-staggered</p>
     <h1><span class="grad">Iris</span></h1>
@@ -43,11 +48,6 @@
     </div>
   </section>
 
-  <section class="wide">
-    <figure>
-      <img src="assets/iris.svg" alt="The Iris layout on a column-staggered board. Left hand: f l h w k, s r n t b, z x m d v. Right hand: q p o u j, y c a e i, apostrophe g comma period slash. Keys are tinted by finger.">
-    </figure>
-  </section>
 
   <div class="col">
 <pre class="grid30">f l h w k  q p o u j
@@ -61,6 +61,8 @@ z x m d v  ' g , . /</pre>
       <li><b>Alternation</b>31.1 %</li>
       <li><b>Board</b>column-staggered split</li>
     </ul>
+    <p class="counts">Punctuation is not counted. The apostrophe is.</p>
+    <p class="counts-note">Every number on this page leaves out <code>, . /</code> and the rest of the punctuation and counts <code>'</code> as a letter, unless it says otherwise.</p>
     <ol class="toc">
       <li><a href="#core"><span>01</span>The core</a></li>
       <li><a href="#requirement"><span>02</span>s and c apart</a></li>
@@ -69,7 +71,7 @@ z x m d v  ' g , . /</pre>
       <li><a href="#tuning"><span>05</span>Tuning the score</a></li>
       <li><a href="#erg"><span>06</span>Erg, the simulator</a></li>
       <li><a href="#result"><span>07</span>What Erg says</a></li>
-      <li><a href="#bridge"><span>08</span>From Erg to oxey</a></li>
+      <li><a href="#bridge"><span>08</span>From Erg to oxeylyzer</a></li>
       <li><a href="#try"><span>09</span>Try it</a></li>
     </ol>
 
@@ -96,7 +98,8 @@ z x m d v  ' g , . /</pre>
     <p><code>z</code> and <code>x</code> keep their QWERTY keys, so <kbd>⌘Z</kbd> and <kbd>⌘X</kbd> stay where the hand expects them. <code>, . /</code> stay in the right hand's bottom row. This has a price, and it is worth naming: <code>e</code> and <code>.</code> share the ring finger, and <code>e.</code> is 0.195 % of bigrams. With punctuation counted, Iris's same-finger rate rises from 0.706 % to 0.965 %, mostly from that one pair. I keep the punctuation anyway.</p>
 
     <h2 id="requirement"><span class="num">02</span>One more rule: s and c apart</h2>
-    <p>Before the search, one constraint on top of the core: <code>s</code> and <code>c</code> never share a finger. They meet often, in <em>school</em>, <em>describe</em>, <em>discuss</em>, <em>physics</em>, <em>economics</em>, and a finger that types both pays for every one of those words. With <code>c</code> on the right index, next to <code>a</code>, both <code>sc</code> and <code>cs</code> become alternations.</p>
+    <p>Before the search, one constraint on top of the core: <code>s</code> and <code>c</code> never share a finger. They meet often, in <em>school</em>, <em>describe</em>, <em>discuss</em>, <em>physics</em>, <em>economics</em>: on the iweb corpus, <code>sc</code> and <code>cs</code> together are 0.16 % of all letter pairs.</p>
+    <p>Here Iris parts with three well-known recent layouts. <a href="https://github.com/rdavison/graphite-layout">Graphite</a>, <a href="https://github.com/GalileoBlues/Gallium">Gallium</a> and <a href="https://dreymar.colemak.org/layers-base.html#questing-for-the-gral">Gralmak</a> share the left home row <code>n r t s g</code> and put <code>c</code> on the same index finger as <code>s</code>: below it in Graphite and Gralmak, above it in Gallium. On all three, every <code>sc</code> and every <code>cs</code> is a same-finger pair; DreymaR, who types Gralmak, lists <code>sc</code> among the awkward Graphite pairs that alt-fingering helps with. Iris puts <code>c</code> on the right index, next to <code>a</code>, and both pairs become alternations.</p>
     <p>Fix the core, keep <code>s</code> and <code>c</code> apart, and the remaining sixteen letters settle into this:</p>
 <pre class="grid30">f l h w k  q p o u j
 s r n t b  y c a e i
@@ -104,43 +107,54 @@ z x m d v  ' g , . /</pre>
     <p>That is Iris.</p>
 
     <h2 id="numbers"><span class="num">03</span>Iris in numbers</h2>
-    <p>The statistics as <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> prints them, on its English corpus (<code>shai</code>), for the thirty letter keys. Percentages are shares of all bigrams or trigrams; the score itself comes later.</p>
-<pre class="repl"><span class="k">iris</span>
-<span class="k">Sfb:</span>               <span class="v">0.706%</span>
-<span class="k">Dsfb:</span>              <span class="v">6.052%</span>
-<span class="k">Scissors:</span>          <span class="v">0.354%</span>
-<span class="k">Lsbs:</span>              <span class="v">1.060%</span>
-<span class="k">Pinky Ring Bigrams:</span> <span class="v">0.591%</span>
-<span class="k">Inrolls:</span>           <span class="v">8.078%</span>
-<span class="k">Outrolls:</span>          <span class="v">12.020%</span>
-<span class="k">Switch Inrolls:</span>    <span class="v">12.059%</span>
-<span class="k">Switch Outrolls:</span>   <span class="v">5.773%</span>
-<span class="k">Onehands:</span>          <span class="v">1.298%</span>
-<span class="k">Alternates:</span>        <span class="v">31.103%</span>
-<span class="k">Alternates (sfs):</span>  <span class="v">7.623%</span>
-<span class="k">Redirects:</span>         <span class="v">2.897%</span>
-<span class="k">Redirects Sfs:</span>     <span class="v">0.977%</span>
-<span class="k">Bad Redirects:</span>     <span class="v">0.133%</span>
-<span class="k">Bad Redirects Sfs:</span> <span class="v">0.073%</span>
-<span class="k">Bad Sfbs:</span>          <span class="v">1.169%</span>
-<span class="k">Sft:</span>               <span class="v">0.064%</span></pre>
+    <p>The statistics as <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> prints them, on its English corpus (<code>shai</code>), for the thirty letter keys, with Whorf, Focal and Graphite beside Iris as the layout files bundled with <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> define them. The keys for <code>, . /</code> are left empty, so no punctuation is counted; <code>'</code> sits on a letter key and counts. Percentages are shares of all bigrams or trigrams; the score itself comes later.</p>
+<pre class="repl"><span class="k">                    iris     whorf    focal    graphite</span>
+<span class="k">Sfb:</span>                <span class="v">0.706%   0.591%   0.677%   0.880%</span>
+<span class="k">Dsfb:</span>               <span class="v">6.052%   5.313%   6.221%   5.344%</span>
+<span class="k">Scissors:</span>           <span class="v">0.354%   1.927%   1.067%   0.717%</span>
+<span class="k">Lsbs:</span>               <span class="v">1.060%   2.395%   1.313%   1.134%</span>
+<span class="k">Pinky Ring Bigrams:</span> <span class="v">0.591%   0.549%   0.421%   0.354%</span>
+<span class="k">Inrolls:</span>            <span class="v">8.078%   7.726%   7.686%   6.811%</span>
+<span class="k">Outrolls:</span>           <span class="v">12.020%  13.859%  13.956%  11.635%</span>
+<span class="k">Switch Inrolls:</span>     <span class="v">12.059%  12.877%  13.330%  12.401%</span>
+<span class="k">Switch Outrolls:</span>    <span class="v">5.773%   6.024%   5.929%   8.868%</span>
+<span class="k">Onehands:</span>           <span class="v">1.298%   1.403%   1.264%   1.563%</span>
+<span class="k">Alternates:</span>         <span class="v">31.103%  28.478%  28.376%  30.993%</span>
+<span class="k">Alternates (sfs):</span>   <span class="v">7.623%   6.193%   7.560%   6.968%</span>
+<span class="k">Redirects:</span>          <span class="v">2.897%   3.910%   2.612%   1.542%</span>
+<span class="k">Redirects Sfs:</span>      <span class="v">0.977%   1.637%   1.129%   0.694%</span>
+<span class="k">Bad Redirects:</span>      <span class="v">0.133%   0.092%   0.119%   0.236%</span>
+<span class="k">Bad Redirects Sfs:</span>  <span class="v">0.073%   0.078%   0.070%   0.098%</span>
+<span class="k">Bad Sfbs:</span>           <span class="v">1.169%   1.164%   1.224%   1.547%</span>
+<span class="k">Sft:</span>                <span class="v">0.064%   0.062%   0.046%   0.068%</span></pre>
     <div class="callout">
       <span class="label">esfb</span>
-      <p><strong>0.874 %</strong>: same-finger letter pairs over all letter pairs, counted on a 100 000-character passage of the <strong>iweb</strong> corpus (Shai Coleman's cleaned sample, 2.2 million characters). Only letters and the apostrophe count; a pair is two different letters on one finger with no space between them. It differs from oxeylyzer's <code>Sfb</code> because the text and the denominator differ.</p>
+      <p><strong>0.874 %</strong>: same-finger letter pairs over all letter pairs, counted on a 100 000-character passage of the <strong>iweb</strong> corpus (Shai Coleman's cleaned sample, 2.2 million characters). Only letters and the apostrophe count; a pair is two different letters on one finger with no space between them. It differs from <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a>'s <code>Sfb</code> because the text and the denominator differ.</p>
     </div>
 
     <h2 id="focal"><span class="num">04</span>Iris and Focal</h2>
-    <p><a href="https://github.com/Keyhabit/Focal-keyboard-layout">Focal</a> is Iris's closest public relative: the same <code>s r n t</code>, the same <code>c a e i</code>, the same <code>o u</code>. The two layouts differ in five keys.</p>
+    <p><a href="https://github.com/Keyhabit/Focal-keyboard-layout">Focal</a> is Iris's closest public relative: the same <code>s r n t</code>, the same <code>c a e i</code>, the same <code>o u</code>. The two layouts differ in five keys, and two moves lead from one to the other: a swap and a cycle.</p>
   </div>
   <figure class="bleed">
-    <img src="assets/focal-iris.svg" alt="Focal above, Iris below. Five keys differ: f, w, p, v and g.">
+    <img src="assets/focal-iris.svg" alt="Focal above, Iris below. In orange, w and g swap places. In blue, f, v and p rotate: f takes v's key, v takes p's key, p takes f's key.">
   </figure>
   <div class="col">
-    <p>Iris moves <code>w</code> to the left index's top key. Three things follow from that one move:</p>
+    <p>Numbers under each move are for Focal with only that move made, same corpus and settings as above; pair shares are of all bigrams.</p>
+    <h3><i class="swatch swap"></i>Swap: w ↔ g</h3>
+    <p><code>w</code> leaves the right index's bottom key for the left index's top key; <code>g</code> goes the other way.</p>
     <ul>
-      <li><code>wh</code> becomes a roll along the top row, index to middle.</li>
-      <li><code>ow</code>, <code>wo</code> and <code>ew</code>, scissors on Focal's right hand, become alternations.</li>
-      <li><code>p</code> moves to the right index, so <code>ph</code> stops being a scissor and <code>pt</code> stops being a same-finger pair.</li>
+      <li>Scissors 1.07 → 0.72 %. <code>ow</code> / <code>wo</code> (0.58 %), Focal's largest scissor, leaves; <code>og</code> / <code>go</code> (0.24 %) takes its keys.</li>
+      <li>Alternation 28.4 → 30.1 %, and <code>wh</code> becomes a roll along the top row, index to middle.</li>
+      <li>The cost: Sfb 0.677 → 0.726 %. <code>wt</code> becomes a same-finger pair (0.08 %), <code>gd</code> stops being one (0.03 %).</li>
+    </ul>
+    <h3><i class="swatch cycle"></i>Cycle: f → v → p → f</h3>
+    <p><code>f</code> takes <code>v</code>'s key above the left pinky, <code>v</code> takes <code>p</code>'s inner bottom key on the left index, <code>p</code> takes <code>f</code>'s top key on the right index.</p>
+    <ul>
+      <li>Scissors 1.07 → 0.70 %. With <code>p</code> off the left index's inner bottom key go <code>lp</code> / <code>pl</code> (0.33 %) and <code>hp</code> / <code>ph</code> (0.07 %); <code>v</code> on that key adds only <code>lv</code> (0.03 %).</li>
+      <li>Lateral stretches 1.31 → 1.06 %. <code>mp</code> / <code>pm</code> (0.23 %) and <code>hp</code> / <code>ph</code> go, <code>nv</code> (0.05 %) comes.</li>
+      <li>Sfb 0.677 → 0.650 %. <code>pt</code> / <code>tp</code> (0.08 %) stops being a same-finger pair, <code>py</code> (0.03 %) becomes one.</li>
+      <li>Alternation 28.4 → 29.4 %.</li>
+      <li>The cost: pinky–ring pairs 0.42 → 0.59 %. <code>f</code> above the pinky makes <code>fr</code> one (0.23 %), where Focal had <code>vr</code> (0.06 %).</li>
     </ul>
     <p>Iris has one scissor pair left that matters, <code>go</code> / <code>og</code>. Here is how the two stand with three other well-known layouts, same corpus, thirty letter keys:</p>
     <div class="tablewrap"><table>
@@ -174,7 +188,7 @@ z x m d v  ' g , . /</pre>
   <div class="col">
 
     <h2 id="tuning"><span class="num">05</span>Tuning the score</h2>
-    <p>oxeylyzer ranks layouts by a weighted sum: each statistic above is multiplied by a weight and added up. The weights are a matter of taste, and the taste decides the order. With the stock <code>oxey</code> preset, Iris stands <strong>188th</strong> of the 313 layouts in my collection. That preset prices scissors and lateral stretches at zero and barely notices pinky–ring pairs, so the things Iris is good at earn nothing.</p>
+    <p><a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> ranks layouts by a weighted sum: each statistic above is multiplied by a weight and added up. The weights are a matter of taste, and the taste decides the order. With the stock <code>oxey</code> preset, Iris stands <strong>188th</strong> of the 313 layouts in my collection. That preset prices scissors and lateral stretches at zero and barely notices pinky–ring pairs, so the things Iris is good at earn nothing.</p>
     <p>So I set the weights to what matters to my hands. The profile is called <code>erg-150</code>:</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Weight</th><th class="n">stock</th><th class="n">erg-150</th><th class="bars">erg-150, cost ← · → reward</th></tr></thead>
@@ -207,7 +221,7 @@ z x m d v  ' g , . /</pre>
     </table></div>
     <p>The lateral penalty is 1.86 and the diagonal multiplier 1.14. With these weights the order changes completely:</p>
     <div class="tablewrap"><table>
-      <thead><tr><th>Layout</th><th class="n">stock oxey</th><th class="n">erg-150</th></tr></thead>
+      <thead><tr><th>Layout</th><th class="n">stock preset</th><th class="n">erg-150</th></tr></thead>
       <tbody>
         <tr class="hl"><td>Iris</td><td class="n">188</td><td class="n">1</td></tr>
         <tr><td>Graphite</td><td class="n">6</td><td class="n">2</td></tr>
@@ -221,7 +235,7 @@ z x m d v  ' g , . /</pre>
     <h2 id="erg"><span class="num">06</span>Erg: type it out, don't weigh it</h2>
     <p>Every n-gram score counts patterns (same-finger pairs, rolls, scissors) and multiplies them by weights somebody chose. The weights are the whole argument, and the previous section shows how far they move a layout. <strong>Erg</strong> does something else. It takes an ordered text and types it, keystroke by keystroke, on a model of one hand built from that hand's own measurements, and reports what the typing cost in joules. Nothing in it is called a same-finger bigram, a roll or a stretch. Those costs <em>emerge</em> from fingers that have mass, tendons that drag their neighbours, a wrist that bends and a nervous system that issues one command at a time.</p>
     <p>Typing it out is better than a formula for a simple reason: a formula sees pairs and triples, while a hand carries its whole history. Where the hand sits on keystroke 40 depends on keystrokes 1 to 39. Every quantity in the engine carries an SI unit that the compiler checks, so a millimetre cannot be added to a gram.</p>
-    <p>The engine runs in my fork of oxeylyzer. It is built in layers, from the hardware to the metabolism:</p>
+    <p>The engine runs in my fork of <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a>. It is built in layers, from the hardware to the metabolism:</p>
 
     <div class="layers">
       <div class="layer"><h4>The board</h4><p>W-Corne geometry: 10 columns, 3 rows, 18 mm between columns and 17 mm between rows (the Choc footprint). Kailh Choc low-profile silent switches, force read off the published curve.</p></div>
@@ -383,14 +397,14 @@ z x m d v  ' g , . /</pre>
   <div class="col">
     <p>Iris is first in 10 of the 31 and in the top five in 25. Its worst places come from the two figures that matter most for it: doubling how long a finger holds its key puts it 45th, halving every reach puts it 34th. In every one of the 31 it stays ahead of Focal (48th to 105th) and dhorf (131st to 169th), and it is ahead of Graphite in 25.</p>
 
-    <h2 id="bridge"><span class="num">08</span>From Erg to oxey</h2>
+    <h2 id="bridge"><span class="num">08</span>From Erg to <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a></h2>
     <p>A search through Erg replays the whole text for every candidate move; an n-gram score updates in microseconds, which is what a generator needs. So the useful question is whether the <code>erg-150</code> weights from section five say the same thing as the simulation. Across all 313 layouts they do:</p>
     <div class="tablewrap"><table>
       <thead><tr><th>erg-150 against Erg</th><th class="n">value</th></tr></thead>
       <tbody>
         <tr><td>Spearman rank correlation</td><td class="n">+0.971</td></tr>
         <tr><td>shared top 10 / top 25 / top 50</td><td class="n">6 / 18 / 41</td></tr>
-        <tr class="hl"><td>Iris, oxey place / Erg place</td><td class="n">1 / 1</td></tr>
+        <tr class="hl"><td>Iris, <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> place / Erg place</td><td class="n">1 / 1</td></tr>
         <tr><td>Focal</td><td class="n">62 / 66</td></tr>
         <tr><td>dhorf</td><td class="n">132 / 150</td></tr>
       </tbody>
@@ -419,7 +433,7 @@ z x m d v  ' g , . /</pre>
     </div>
     <p>To use it for real:</p>
     <ul>
-      <li><a href="layouts/iris.dof"><code>layouts/iris.dof</code></a> loads into oxeylyzer and other analyzers that read the <code>.dof</code> format.</li>
+      <li><a href="layouts/iris.dof"><code>layouts/iris.dof</code></a> loads into <a href="https://github.com/o-x-e-y/oxeylyzer">oxeylyzer</a> and other analyzers that read the <code>.dof</code> format.</li>
       <li>On a programmable keyboard, put the letters on the base layer. <a href="https://grobakh.github.io/corne-layout/">My W-Corne keymap</a> is a complete Vial setup built around Iris: symbols, navigation and system layers included.</li>
     </ul>
     <a class="xlink" href="https://grobakh.github.io/corne-layout/">

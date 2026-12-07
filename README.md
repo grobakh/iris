@@ -14,7 +14,7 @@ z x m d v  ' g , . /
 
 ## Numbers
 
-oxeylyzer, `shai` corpus, thirty letter keys:
+[oxeylyzer](https://github.com/o-x-e-y/oxeylyzer), `shai` corpus, thirty letter keys:
 
 | Sfb | Dsfb | Scissors | Lsbs | Pinky–ring | Alternates |
 | --- | --- | --- | --- | --- | --- |
@@ -26,8 +26,8 @@ Erg, a physical typing simulator (100 000 characters of iweb at 150 wpm on a W-C
 
 ## Files
 
-- `layouts/iris.dof`: the layout in the `.dof` format read by oxeylyzer and other analyzers.
-- `data/ratings.json`: the Erg and oxey figures the article quotes.
+- `layouts/iris.dof`: the layout in the `.dof` format read by [oxeylyzer](https://github.com/o-x-e-y/oxeylyzer) and other analyzers.
+- `data/ratings.json`: the Erg and [oxeylyzer](https://github.com/o-x-e-y/oxeylyzer) figures the article quotes.
 - `tools/render_figures.py`: draws every figure in `assets/` (`python3 tools/render_figures.py`).
 - `index.html`, `ru/index.html`: the article, served by GitHub Pages.
 

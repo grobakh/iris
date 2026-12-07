@@ -22,6 +22,8 @@ FAINT = "#4a5160"
 GRID = "#242b37"
 ACCENT = "#a796ff"
 NEUTRAL = "#5d6574"
+SWAP = "#e07b2e"
+CYCLE = "#4a9bf0"
 FINGERS = {"pinky": "#9887ef", "ring": "#00a888", "middle": "#338ced", "index": "#d28e05"}
 FINGER_OF_COL = ["pinky", "ring", "middle", "index", "index", "index", "index", "middle", "ring", "pinky"]
 RAMP = ["#0e3d7e", "#0f4a96", "#1757ac", "#1b64be", "#2370cd", "#257de0", "#338ced", "#519ced", "#6aabf1", "#84b9f3", "#9dc8f7", "#b6d5f8", "#cce3fd"]
@@ -178,25 +180,31 @@ def fig_aei():
     return svg(2 * w + sep + 2 * PAD + 8, y0 + 2.6 * U + 70, body, "The io bigram in Iris and in an eai block")
 
 
-def fig_diff(a, b, name_a, name_b, title):
+def fig_diff(a, b, name_a, name_b, moves, title):
     gap = 0.9 * U
     bw, bh = board_size(gap)
     label_w = 104
     x0 = PAD + label_w
     body = []
-    changed = {(r, c) for r in range(3) for c in range(10) if a[r][c] != b[r][c]}
+    color_of = {ch: color for _, color, letters in moves for ch in letters}
     for i, (rows, name) in enumerate(((a, name_a), (b, name_b))):
         y0 = PAD + i * (bh + 34)
         body.append(text(PAD, y0 + bh / 2 - 6, name, 20, INK if i else INK2, 700, "start"))
         for row, letters in enumerate(rows):
             for col, ch in enumerate(letters):
                 x, y = key_xy(col, row, x0, y0, gap)
-                if (row, col) in changed:
-                    c = ACCENT if i else "#8b93a3"
+                if a[row][col] != b[row][col]:
+                    c = color_of[ch]
                     body += key(x, y, ch, tint(c, 0.24), c, INK, 26, width=2)
                 else:
                     body += key(x, y, ch, KEYFILL, KEYSTROKE, FAINT, 22, weight=500)
-    return svg(bw + label_w + 2 * PAD, PAD * 2 + 2 * bh + 34, body, title)
+    ly = PAD + 2 * bh + 34 + 34
+    lx = x0
+    for label, color, _ in moves:
+        body.append(f'<rect x="{lx:.1f}" y="{ly - 7:.1f}" width="14" height="14" rx="4" fill="{tint(color, 0.24)}" stroke="{color}" stroke-width="2"/>')
+        body.append(text(lx + 24, ly, label, 16, INK2, 500, "start"))
+        lx += 24 + 9.4 * len(label) + 48
+    return svg(bw + label_w + 2 * PAD, ly + 30, body, title)
 
 
 def left_hand(rows, x0, y0, path, title, sub, color):
@@ -343,7 +351,8 @@ def main():
         "iris.svg": fig_layout(),
         "core.svg": fig_core(),
         "aei-eai.svg": fig_aei(),
-        "focal-iris.svg": fig_diff(FOCAL, IRIS, "Focal", "Iris", "Focal and Iris: the five keys that differ"),
+        "focal-iris.svg": fig_diff(FOCAL, IRIS, "Focal", "Iris", [("swap  w ↔ g", SWAP, "wg"), ("cycle  f → v → p → f", CYCLE, "fvp")],
+                                   "Focal and Iris: w and g swap, f, v and p rotate"),
         "wh.svg": fig_wh(),
         "cost-map.svg": fig_cost(),
         "erg-rating.svg": fig_rating(),
