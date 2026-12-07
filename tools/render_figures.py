@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 DATA = json.loads((ROOT / "data" / "ratings.json").read_text())
+USAGE = json.loads((ROOT / "data" / "key-usage.json").read_text())["usage"]
 
 U = 64
 KEY = 58
@@ -84,20 +85,31 @@ def fig_layout():
     gap = 0.9 * U
     bw, bh = board_size(gap)
     x0, y0 = PAD, PAD
+    lo, hi = math.log(0.1), math.log(14)
+    shade = lambda v: (math.log(v) - lo) / (hi - lo)
     body = []
     for row, letters in enumerate(IRIS):
         for col, ch in enumerate(letters):
             x, y = key_xy(col, row, x0, y0, gap)
-            finger = FINGERS[FINGER_OF_COL[col]]
-            home = row == 1
-            body += key(x, y, ch, tint(finger, 0.2 if home else 0.1), tint(finger, 0.55 if home else 0.35), INK, 26 if home else 24, finger)
-    ly = y0 + bh + 34
-    lx = x0 + bw / 2 - 2 * 128 + 10
-    for i, (name, color) in enumerate(FINGERS.items()):
-        cx = lx + i * 128
-        body.append(f'<rect x="{cx:.1f}" y="{ly - 6:.1f}" width="12" height="12" rx="3" fill="{color}"/>')
-        body.append(text(cx + 20, ly, name, 14, INK2, 500, "start"))
-    return svg(bw + 2 * PAD, ly + 30, body, "The Iris layout, keys tinted by finger")
+            if ch not in USAGE:
+                body += key(x, y, ch, KEYFILL, KEYSTROKE, FAINT, 22, weight=500, dash=True)
+                continue
+            v = USAGE[ch]
+            t = shade(v)
+            fill = RAMP[min(len(RAMP) - 1, max(0, round(t * (len(RAMP) - 1))))]
+            ink = "#0b0e13" if t > 0.62 else INK
+            body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{KEY}" height="{KEY}" rx="10" fill="{fill}"><title>{esc(ch)}: {v:.2f} %</title></rect>')
+            body.append(text(x + KEY / 2, y + KEY / 2 - 7, ch, 26, ink, 650, family=MONO))
+            body.append(text(x + KEY / 2, y + KEY / 2 + 16, f"{v:.1f}", 11, ink, 500, family=MONO))
+    sy = y0 + bh + 30
+    sw = bw * 0.6
+    sx = x0 + (bw - sw) / 2
+    for k, c in enumerate(RAMP):
+        body.append(f'<rect x="{sx + k * sw / len(RAMP):.1f}" y="{sy:.1f}" width="{sw / len(RAMP) + 0.5:.1f}" height="8" fill="{c}"/>')
+    for v in (0.2, 1, 5):
+        body.append(text(sx + shade(v) * sw, sy + 24, f"{v:g} %", 12, MUTED, 500))
+    body.append(text(x0 + bw / 2, sy + 50, "share of keystrokes, shai corpus · punctuation not counted, apostrophe counted", 13, MUTED, 500))
+    return svg(bw + 2 * PAD, sy + 74, body, "The Iris layout as a heat map of key usage")
 
 
 CORE_GROUPS = {"consonants": {(1, 0), (1, 1), (1, 2), (1, 3)}, "vowels": {(1, 7), (1, 8), (1, 9), (0, 7), (0, 8)},
